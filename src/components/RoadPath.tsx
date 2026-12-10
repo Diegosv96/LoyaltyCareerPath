@@ -13,39 +13,25 @@ interface Segment {
   d: string;
 }
 
-/** Longitud de la punta de flecha en px (markerWidth × strokeWidth). */
-const STROKE = 2.5;
-const ARROW = 4 * STROKE;
-const CORNER = 28;
-/** Altura, desde el borde superior de la caja, a la que sale la línea (centro de la cabecera). */
-const EXIT_Y = 30;
+/** Ancho de la "carretera" y de su línea central. */
+const ROAD = 12;
+const LINE = 3;
+/** Largo de la punta al final de cada tramo (markerWidth × LINE). */
+const TIP = 3 * LINE;
 
 /**
- * Tramo de A a B:
- * - si el centro de B cae fuera de A en horizontal, sale del lateral de A (a la altura de su cabecera),
- *   avanza en horizontal, gira con una esquina redondeada y baja hasta el borde superior de B;
- * - si no, baja en vertical desde el borde inferior de A.
- * Así la línea nunca atraviesa otra caja.
+ * Curva en S del borde inferior de A (centro) al borde superior de B (centro).
+ * Los puntos de control son verticales, así el camino sale y entra recto en cada caja.
  */
 function segmentPath(a: DOMRect, b: DOMRect, base: DOMRect): string {
-  const bx = b.left + b.width / 2 - base.left;
-  const by = b.top - base.top - ARROW;
-  const left = a.left - base.left;
-  const right = a.right - base.left;
-
-  if (bx > right || bx < left) {
-    const dir = bx > right ? 1 : -1;
-    const ax = dir > 0 ? right : left;
-    const ay = a.top - base.top + Math.min(EXIT_Y, a.height / 2);
-    const r = Math.max(0, Math.min(CORNER, Math.abs(bx - ax), (by - ay) / 2));
-    return `M ${ax} ${ay} L ${bx - dir * r} ${ay} Q ${bx} ${ay} ${bx} ${ay + r} L ${bx} ${by}`;
-  }
-
-  const x = Math.min(Math.max(bx, left + 16), right - 16);
-  return `M ${x} ${a.bottom - base.top} L ${bx} ${by}`;
+  const x1 = a.left + a.width / 2 - base.left;
+  const y1 = a.bottom - base.top;
+  const x2 = b.left + b.width / 2 - base.left;
+  const y2 = b.top - base.top - TIP;
+  const dy = Math.max(16, (y2 - y1) * 0.75);
+  return `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
 }
 
-/** Camino con flechas que une los nodos en orden (temas, hito y meta), medido sobre el DOM real. */
 /**
  * Se mide sobre el elemento padre del propio SVG: la ref del padre aún no está asignada
  * cuando se ejecuta el useLayoutEffect del hijo.
@@ -99,15 +85,15 @@ export function RoadPath({ nodes }: { nodes: RoadNode[] }) {
         {colors.map((c, i) => (
           <marker
             key={c}
-            id={`road-arrow-${i}`}
+            id={`road-tip-${i}`}
             viewBox="0 0 10 10"
-            refX="0"
+            refX="1"
             refY="5"
-            markerWidth="4"
-            markerHeight="4"
+            markerWidth="3"
+            markerHeight="3"
             orient="auto"
           >
-            <path d="M0 0 L10 5 L0 10 z" fill={c} />
+            <path d="M1 1 L9 5 L1 9" fill="none" stroke={c} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </marker>
         ))}
       </defs>
@@ -115,15 +101,18 @@ export function RoadPath({ nodes }: { nodes: RoadNode[] }) {
         const entry = byKey.get(s.key);
         if (!entry) return null;
         const walked = entry.prev?.done ?? false;
+        const color = entry.node.color;
         return (
-          <path
-            key={s.key}
-            d={s.d}
-            className={walked ? 'road__segment road__segment--done' : 'road__segment'}
-            stroke={entry.node.color}
-            strokeWidth={STROKE}
-            markerEnd={`url(#road-arrow-${colors.indexOf(entry.node.color)})`}
-          />
+          <g key={s.key} className={walked ? 'road__segment road__segment--done' : 'road__segment'}>
+            <path d={s.d} className="road__lane" stroke={color} strokeWidth={ROAD} />
+            <path
+              d={s.d}
+              className="road__line"
+              stroke={color}
+              strokeWidth={LINE}
+              markerEnd={`url(#road-tip-${colors.indexOf(color)})`}
+            />
+          </g>
         );
       })}
     </svg>

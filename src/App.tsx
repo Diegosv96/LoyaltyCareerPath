@@ -11,7 +11,6 @@ import { CORE_WEIGHT, MAX_PERCENT, overallPercent } from './lib/progress.ts';
 import { coreTopics, extraTopics, isExtraPhase, orderedTopics, phaseColor, roadmap, topicIndex } from './lib/roadmap.ts';
 import type { Topic } from './types.ts';
 
-const NAVY = '#032D60';
 const GOLD = '#DD7A01';
 
 const bands = (() => {
@@ -102,7 +101,7 @@ export default function App() {
   });
   const roadNodes: RoadNode[] = [
     ...coreBands.flatMap((b) => b.phase.topics.map((t) => topicNode(t, b.i))),
-    { key: 'milestone', color: NAVY, done: coreFinished },
+    { key: 'milestone', color: GOLD, done: coreFinished },
     ...extraBands.flatMap((b) => b.phase.topics.map((t) => topicNode(t, b.i))),
     { key: 'finish', color: GOLD, done: allFinished },
   ];

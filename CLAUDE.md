@@ -72,7 +72,7 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
 - **Fases como franjas de fondo**: cada fase es una franja a lo ancho de la página con su color (`phaseColor`), un icono temático (`PhaseIcon`) y una marca de agua. **Las fases no son cajas.**
 - **Camino sinuoso con flechas**:
   - las cajas se reparten en 4 carriles (`path__item--lane-N`);
-  - `RoadPath` dibuja en un SVG curvas en S con flechas entre nodos consecutivos, en este orden: temas principales → hito → extras → meta;
+  - `RoadPath` dibuja en un SVG una "carretera" con curvas en S (banda suave + línea central y una pequeña punta) entre nodos consecutivos, del centro inferior de una caja al centro superior de la siguiente, en este orden: temas principales → hito → extras → meta;
   - los nodos se marcan con `data-node` y se miden con `ResizeObserver`;
   - el tramo ya recorrido es una línea continua y el pendiente, punteada;
   - en móvil todo va en una columna.
