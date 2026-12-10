@@ -1,6 +1,6 @@
 # Path de aprendizaje · Salesforce Loyalty Management
 
-Roadmap interactivo, al estilo de [roadmap.sh](https://roadmap.sh), con el path de formación en Salesforce Loyalty Management: las fases y los temas se muestran como cajas que se abren para ver los recursos (Trailhead, documentación, proyectos) y que se pueden marcar como completadas.
+Roadmap interactivo, al estilo de [roadmap.sh](https://roadmap.sh), con el path de formación en Salesforce Loyalty Management. Cada fase es una franja de color y los temas se desbloquean en orden: se abren en la propia caja para ver los recursos (Trailhead, documentación, proyectos) y se marcan como completados. El path principal cuenta hasta el 100% y los extras opcionales suman hasta el 150%.
 
 **Web:** https://diegosv96.github.io/LoyaltyCareerPath/
 
@@ -9,7 +9,7 @@ Roadmap interactivo, al estilo de [roadmap.sh](https://roadmap.sh), con el path 
 - El contenido sale de [`docs/NaveLoyalty.xlsx`](docs/NaveLoyalty.xlsx):
   - la primera hoja es el path;
   - una celda de *Enlace* con `hoja 2` convierte la segunda hoja en la checklist de pasos de ese tema (Laboratorio Postman).
-- El progreso se guarda en el `localStorage` del navegador y se puede exportar o importar en JSON.
+- El progreso se guarda en el `localStorage` del navegador.
 
 ## Actualizar el contenido
 

@@ -1,17 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import type { Topic } from '../types.ts';
 import {
-  buildExport,
-  computeStats,
+  advanceTo,
+  completeTopic,
+  currentIndex,
   loadProgress,
-  parseImport,
+  overallPercent,
   sanitizeProgress,
   saveProgress,
   STORAGE_KEY,
+  topicState,
+  uncompleteTopic,
   withSubtaskToggled,
 } from './progress.ts';
 
-const ids = new Set(['1', '2', '23', '23.1', '23.2']);
+const ids = new Set(['1', '2', '3', '23', '23.1', '23.2']);
 
 function memoryStorage(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));
@@ -41,11 +44,12 @@ const lab = topic(23, {
   ],
 });
 
+const ordered = [topic(1), topic(2), lab, topic(3)];
+
 describe('sanitizeProgress', () => {
-  it('descarta Ids huérfanos y estados desconocidos', () => {
-    expect(sanitizeProgress({ '1': 'done', '99': 'done', '2': 'finished', '23': 'skipped' }, ids)).toEqual({
+  it('se queda solo con Ids existentes en estado done', () => {
+    expect(sanitizeProgress({ '1': 'done', '99': 'done', '2': 'in-progress', '3': 'skipped' }, ids)).toEqual({
       '1': 'done',
-      '23': 'skipped',
     });
   });
 
@@ -72,58 +76,73 @@ describe('loadProgress / saveProgress', () => {
     expect(loadProgress(memoryStorage({ [STORAGE_KEY]: '{oops' }), ids)).toEqual({});
     expect(loadProgress(undefined, ids)).toEqual({});
   });
-
-  it('ignora Ids que ya no existen en el roadmap', () => {
-    const storage = memoryStorage({ [STORAGE_KEY]: '{"1":"done","42":"done"}' });
-    expect(loadProgress(storage, ids)).toEqual({ '1': 'done' });
-  });
 });
 
-describe('export / import', () => {
-  it('ida y vuelta con el formato exportado', () => {
-    const text = buildExport({ '2': 'in-progress' }, new Date('2026-01-01T00:00:00Z'));
-    expect(JSON.parse(text)).toMatchObject({ version: 1, exportedAt: '2026-01-01T00:00:00.000Z' });
-    expect(parseImport(text, ids)).toEqual({ '2': 'in-progress' });
+describe('completar y desbloquear', () => {
+  it('el primer tema pendiente es el actual y el resto están bloqueados', () => {
+    const p = { '1': 'done' } as const;
+    const cur = currentIndex(ordered, p);
+    expect(cur).toBe(1);
+    expect(topicState(0, cur, true)).toBe('done');
+    expect(topicState(1, cur, false)).toBe('current');
+    expect(topicState(2, cur, false)).toBe('locked');
   });
 
-  it('acepta un mapa plano', () => {
-    expect(parseImport('{"1":"done"}', ids)).toEqual({ '1': 'done' });
+  it('currentIndex es ordered.length con todo completado', () => {
+    const all = ordered.reduce((p, t) => completeTopic(p, t), {});
+    expect(currentIndex(ordered, all)).toBe(ordered.length);
   });
 
-  it('lanza un error con JSON no válido', () => {
-    expect(() => parseImport('nope', ids)).toThrow('JSON válido');
-    expect(() => parseImport('[1,2]', ids)).toThrow('formato');
+  it('completar un tema marca también sus subtareas', () => {
+    expect(completeTopic({}, lab)).toEqual({ '23': 'done', '23.1': 'done', '23.2': 'done' });
+  });
+
+  it('marcar como pendiente quita solo el tema', () => {
+    expect(uncompleteTopic({ '23': 'done', '23.1': 'done' }, lab)).toEqual({ '23.1': 'done' });
+  });
+
+  it('avanzar hasta un punto completa todo lo anterior y deja ese tema como actual', () => {
+    const p = advanceTo({}, ordered, 3);
+    expect(p).toEqual({ '1': 'done', '2': 'done', '23': 'done', '23.1': 'done', '23.2': 'done' });
+    expect(currentIndex(ordered, p)).toBe(3);
   });
 });
 
 describe('withSubtaskToggled', () => {
-  it('marca el tema en curso con alguna subtarea y completado con todas', () => {
+  it('completa el tema al marcar todas las subtareas', () => {
     let p = withSubtaskToggled({}, lab, '23.1');
-    expect(p).toEqual({ '23.1': 'done', '23': 'in-progress' });
+    expect(p).toEqual({ '23.1': 'done' });
     p = withSubtaskToggled(p, lab, '23.2');
     expect(p['23']).toBe('done');
   });
 
-  it('vuelve a en curso al desmarcar una, y a pendiente al desmarcar todas', () => {
-    let p = withSubtaskToggled({ '23.1': 'done', '23.2': 'done', '23': 'done' }, lab, '23.2');
-    expect(p['23']).toBe('in-progress');
-    p = withSubtaskToggled(p, lab, '23.1');
-    expect(p).toEqual({});
-  });
-
-  it('respeta un tema omitido si no hay subtareas hechas', () => {
-    const p = withSubtaskToggled({ '23': 'skipped', '23.1': 'done' }, lab, '23.1');
-    expect(p).toEqual({ '23': 'skipped' });
+  it('vuelve a pendiente al desmarcar una subtarea', () => {
+    const p = withSubtaskToggled({ '23.1': 'done', '23.2': 'done', '23': 'done' }, lab, '23.2');
+    expect(p).toEqual({ '23.1': 'done' });
   });
 });
 
-describe('computeStats', () => {
-  it('excluye los omitidos del total', () => {
-    const topics = [topic(1), topic(2), lab];
-    expect(computeStats(topics, { '1': 'done', '2': 'skipped' })).toEqual({ done: 1, total: 2, percent: 50 });
+describe('overallPercent', () => {
+  const core = [topic(1), topic(2)];
+  const extra = [topic(3), lab];
+
+  it('la parte principal llega al 100%', () => {
+    expect(overallPercent(core, extra, {})).toBe(0);
+    expect(overallPercent(core, extra, { '1': 'done' })).toBe(50);
+    expect(overallPercent(core, extra, { '1': 'done', '2': 'done' })).toBe(100);
   });
 
-  it('0% sin temas', () => {
-    expect(computeStats([], {})).toEqual({ done: 0, total: 0, percent: 0 });
+  it('los extras suman hasta el 150%', () => {
+    expect(overallPercent(core, extra, { '1': 'done', '2': 'done', '3': 'done' })).toBe(125);
+    expect(overallPercent(core, extra, { '1': 'done', '2': 'done', '3': 'done', '23': 'done' })).toBe(150);
+  });
+
+  it('los extras cuentan aunque la parte principal no esté terminada', () => {
+    expect(overallPercent(core, extra, { '3': 'done' })).toBe(25);
+  });
+
+  it('redondea hacia abajo para no mostrar 100% antes de tiempo', () => {
+    const three = [topic(1), topic(2), topic(3)];
+    expect(overallPercent(three, [], { '1': 'done', '2': 'done' })).toBe(66);
   });
 });

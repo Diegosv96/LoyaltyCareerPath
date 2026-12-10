@@ -1,5 +1,5 @@
+import type { TopicState } from '../lib/progress.ts';
 import type { ItemType } from '../types.ts';
-import type { Status } from '../lib/progress.ts';
 
 interface IconProps {
   size?: number;
@@ -45,8 +45,8 @@ export function TypeIcon({ type, size = 14, className }: IconProps & { type: Ite
   }
 }
 
-export function StatusIcon({ status, size = 16, className }: IconProps & { status: Status }) {
-  switch (status) {
+export function StateIcon({ state, size = 20, className }: IconProps & { state: TopicState }) {
+  switch (state) {
     case 'done':
       return (
         <svg {...base(size)} className={className}>
@@ -54,30 +54,32 @@ export function StatusIcon({ status, size = 16, className }: IconProps & { statu
           <path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" strokeWidth={2.5} />
         </svg>
       );
-    case 'in-progress':
+    case 'current':
       return (
         <svg {...base(size)} className={className}>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+          <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
+          <path d="M10 8l5 4-5 4z" fill="#fff" stroke="#fff" strokeWidth={1.5} />
         </svg>
       );
-    case 'skipped':
+    case 'locked':
       return (
         <svg {...base(size)} className={className}>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M8 16L16 8" />
-        </svg>
-      );
-    case 'pending':
-      return (
-        <svg {...base(size)} className={className}>
-          <circle cx="12" cy="12" r="9" />
+          <rect x="5" y="11" width="14" height="10" rx="2" />
+          <path d="M8 11V8a4 4 0 0 1 8 0v3" />
         </svg>
       );
   }
 }
 
-export function ExternalIcon({ size = 14, className }: IconProps) {
+export function ChevronIcon({ size = 18, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
+export function ExternalIcon({ size = 13, className }: IconProps) {
   return (
     <svg {...base(size)} className={className}>
       <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
@@ -85,10 +87,10 @@ export function ExternalIcon({ size = 14, className }: IconProps) {
   );
 }
 
-export function CloseIcon({ size = 20, className }: IconProps) {
+export function FlagIcon({ size = 28, className }: IconProps) {
   return (
     <svg {...base(size)} className={className}>
-      <path d="M6 6l12 12M18 6L6 18" />
+      <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
     </svg>
   );
 }

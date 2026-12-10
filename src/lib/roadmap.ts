@@ -1,25 +1,31 @@
 import data from '../data/roadmap.json';
 import type { ItemType, Phase, Priority, Roadmap, Topic } from '../types.ts';
-import type { Status } from './progress.ts';
+import type { TopicState } from './progress.ts';
 
 export const roadmap = data as Roadmap;
 
-export const allTopics: Topic[] = roadmap.phases.flatMap((p) => p.topics);
+/** Todos los temas en el orden del path (orden del Excel). */
+export const orderedTopics: Topic[] = roadmap.phases.flatMap((p) => p.topics);
+
+/** Posición de cada tema en el path (0-based). */
+export const topicIndex: ReadonlyMap<number, number> = new Map(orderedTopics.map((t, i) => [t.id, i]));
 
 /** Todos los Ids que pueden tener progreso: temas y subtareas. */
 export const progressIds: ReadonlySet<string> = new Set(
-  allTopics.flatMap((t) => [String(t.id), ...(t.subtasks ?? []).map((s) => s.id)]),
+  orderedTopics.flatMap((t) => [String(t.id), ...(t.subtasks ?? []).map((s) => s.id)]),
 );
 
-export function findTopic(id: number): { topic: Topic; phase: Phase; phaseIndex: number } | undefined {
-  for (const [phaseIndex, phase] of roadmap.phases.entries()) {
-    const topic = phase.topics.find((t) => t.id === id);
-    if (topic) return { topic, phase, phaseIndex };
-  }
-  return undefined;
-}
+/** Una fase es "extra" si todos sus temas son opcionales: va después del fin del path principal. */
+export const isExtraPhase = (phase: Phase) =>
+  phase.topics.length > 0 && phase.topics.every((t) => t.priority === 'optional');
 
-export const PRIORITY_ORDER: Priority[] = ['basic', 'required', 'recommended', 'optional'];
+/** Temas que cuentan para el 100% y temas extra (opcionales) que suman hasta el 150%. */
+export const coreTopics = orderedTopics.filter((t) => t.priority !== 'optional');
+export const extraTopics = orderedTopics.filter((t) => t.priority === 'optional');
+
+/** Un color por fase, todos con contraste AA sobre texto blanco. */
+const PHASE_COLORS = ['#0176D3', '#7F3FD6', '#0B827C', '#B35500', '#C12F7A', '#3E5C76'];
+export const phaseColor = (index: number) => PHASE_COLORS[index % PHASE_COLORS.length]!;
 
 export const PRIORITY_LABEL: Record<Priority, string> = {
   basic: 'Básico',
@@ -34,11 +40,10 @@ export const TYPE_LABEL: Record<ItemType, string> = {
   docs: 'Documentación',
 };
 
-export const STATUS_LABEL: Record<Status, string> = {
-  pending: 'Pendiente',
-  'in-progress': 'En curso',
+export const STATE_LABEL: Record<TopicState, string> = {
   done: 'Completado',
-  skipped: 'Omitido',
+  current: 'Siguiente',
+  locked: 'Bloqueado',
 };
 
 const HOST_LABELS: [RegExp, string][] = [
