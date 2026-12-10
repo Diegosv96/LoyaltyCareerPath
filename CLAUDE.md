@@ -99,7 +99,7 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
 - **Pasos**:
   - van en orden: solo se puede marcar el siguiente y solo se puede desmarcar el último marcado (`canToggleSubtask`);
   - un tema con pasos se completa al marcarlos todos, y desmarcar el último paso lo vuelve a dejar pendiente.
-- **Parte principal y extras**: las fases con algún tema `Opcional` y ninguno `Básico` ni `Obligatorio` son "Extra" (`isExtraPhase`). Pueden incluir temas `Recomendado`. Sus cajas llevan borde discontinuo (`topic--extra`). Estas fases y van después del hito "Loyalty Pro · 100%". Al final hay un trofeo, el hito "Loyalty Master · 150%".
+- **Parte principal y extras**: las fases con algún tema `Opcional` y ninguno `Básico` ni `Obligatorio` son "Extra" (`isExtraPhase`). Pueden incluir temas `Recomendado`. Sus cajas llevan borde discontinuo (`topic--extra`). Estas fases van después del hito "Loyalty Pro · 100%". Al final hay un trofeo, el hito "Loyalty Master · 150%".
 - **Progreso de 0 a 150%**: los temas `Básico` y `Obligatorio` de la parte principal pesan 100 (`coreTopics`). El resto pesa 50 (`extraTopics`): los Recomendados y todo lo de las fases extra. Mientras falte algún tema principal, el total no pasa de 99%.
 - **Felicitación**: al cruzar el 100% y el 150% (no al cargar la página) se abre un modal con confeti y trofeo.
 - **Persistencia**:
