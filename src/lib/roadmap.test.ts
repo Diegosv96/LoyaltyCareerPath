@@ -20,12 +20,12 @@ describe('describeLink', () => {
     );
   });
 
-  it('muestra "Understanding Salesforce Oauth 2.0" para el artículo de Medium', () => {
+  it('muestra "Understanding Salesforce OAuth 2.0" para el artículo de Medium', () => {
     expect(
       describeLink(
         'https://medium.com/@dcheng_93016/understanding-salesforce-oauth-2-0-flows-a-practical-guide-ab2986eca610',
       ).title,
-    ).toBe('Understanding Salesforce Oauth 2.0');
+    ).toBe('Understanding Salesforce OAuth 2.0');
   });
 
   it('muestra "OAuth Authorization Flows" para el artículo de la ayuda de Salesforce', () => {
