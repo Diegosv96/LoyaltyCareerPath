@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useProgress } from '../hooks/useProgress.tsx';
-import { describeLink, PRIORITY_LABEL, STATE_LABEL, TYPE_LABEL } from '../lib/roadmap.ts';
+import { describeLink, STATE_LABEL, TYPE_LABEL } from '../lib/roadmap.ts';
 import type { Subtask, Topic } from '../types.ts';
 import { ChevronIcon, ExternalIcon, StateIcon, TypeIcon } from './Icons.tsx';
 
@@ -11,6 +11,8 @@ interface TopicCardProps {
   isOpen: boolean;
   onToggle: (topicId: number) => void;
   onCompleted: (topic: Topic) => void;
+  /** Pide confirmación antes de completar todo lo anterior */
+  onRequestAdvance: (topic: Topic) => void;
 }
 
 function groupByBlock(subtasks: Subtask[]): [string, Subtask[]][] {
@@ -25,8 +27,8 @@ function groupByBlock(subtasks: Subtask[]): [string, Subtask[]][] {
 const NEW_TAB = <span className="visually-hidden"> (se abre en una pestaña nueva)</span>;
 
 /** Caja de un tema: la cabecera abre y cierra el detalle (recursos, pasos y acciones) dentro de la propia caja. */
-export function TopicCard({ topic, step, isOpen, onToggle, onCompleted }: TopicCardProps) {
-  const { stateOf, isDone, pendingBefore, complete, uncomplete, advanceTo, toggleSubtask } = useProgress();
+export function TopicCard({ topic, step, isOpen, onToggle, onCompleted, onRequestAdvance }: TopicCardProps) {
+  const { stateOf, isDone, complete, uncomplete, toggleSubtask, canToggleSubtask } = useProgress();
   const ref = useRef<HTMLDivElement>(null);
   const state = stateOf(topic.id);
   const subtasks = topic.subtasks ?? [];
@@ -37,11 +39,10 @@ export function TopicCard({ topic, step, isOpen, onToggle, onCompleted }: TopicC
     if (isOpen) ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [isOpen]);
 
-  const skipped = state === 'locked' ? pendingBefore(topic.id) : 0;
-
   return (
     <div
       ref={ref}
+      data-node={`topic-${topic.id}`}
       className={`topic topic--${state}${topic.priority === 'optional' ? ' topic--optional' : ''}${isOpen ? ' topic--open' : ''}`}
     >
       <button
@@ -59,7 +60,6 @@ export function TopicCard({ topic, step, isOpen, onToggle, onCompleted }: TopicC
           <span className="topic__meta">
             <TypeIcon type={topic.type} />
             {TYPE_LABEL[topic.type]}
-            {topic.priority === 'recommended' && <> · {PRIORITY_LABEL.recommended}</>}
             {subtasks.length > 0 && (
               <span className="topic__subcount">
                 {subDone}/{subtasks.length} pasos
@@ -101,7 +101,7 @@ export function TopicCard({ topic, step, isOpen, onToggle, onCompleted }: TopicC
               </p>
               {groupByBlock(subtasks).map(([block, items]) => (
                 <div key={block} className="subtasks__group">
-                  <p className="subtasks__block">{block}</p>
+                  {block && <p className="subtasks__block">{block}</p>}
                   <ul>
                     {items.map((s) => {
                       const checked = isDone(s.id);
@@ -111,11 +111,16 @@ export function TopicCard({ topic, step, isOpen, onToggle, onCompleted }: TopicC
                             <input
                               type="checkbox"
                               checked={checked}
-                              disabled={state === 'locked'}
-                              onChange={() => toggleSubtask(topic, s.id)}
+                              disabled={state === 'locked' || !canToggleSubtask(topic, s.id)}
+                              onChange={() => {
+                                toggleSubtask(topic, s.id);
+                                // Al marcar el último paso el tema se completa: abre el siguiente.
+                                if (!checked && subDone + 1 === subtasks.length) onCompleted(topic);
+                              }}
                             />
                             <span>
                               <strong>{s.step}.</strong> {s.title}
+                              {s.description && <span className="subtask__description">{s.description}</span>}
                             </span>
                           </label>
                           {s.links.map((href) => (
@@ -138,7 +143,7 @@ export function TopicCard({ topic, step, isOpen, onToggle, onCompleted }: TopicC
           )}
 
           <div className="topic__actions">
-            {state === 'current' && (
+            {state === 'current' && subtasks.length === 0 && (
               <button
                 type="button"
                 className="btn btn--primary"
@@ -151,24 +156,21 @@ export function TopicCard({ topic, step, isOpen, onToggle, onCompleted }: TopicC
               </button>
             )}
             {state === 'locked' && (
-              <>
-                <button type="button" className="btn btn--secondary" onClick={() => advanceTo(topic)}>
-                  Avanzar hasta aquí
-                </button>
-                <span className="topic__hint">
-                  Marca como completado{skipped === 1 ? '' : 's'} {skipped === 1 ? 'el tema' : `los ${skipped} temas`}{' '}
-                  anterior{skipped === 1 ? '' : 'es'}.
-                </span>
-              </>
+              <button type="button" className="btn btn--secondary" onClick={() => onRequestAdvance(topic)}>
+                Avanzar hasta aquí
+              </button>
             )}
             {state === 'done' && (
               <>
                 <span className="topic__done">
                   <StateIcon state="done" size={16} /> Completado
                 </span>
-                <button type="button" className="btn btn--link" onClick={() => uncomplete(topic)}>
-                  Marcar como pendiente
-                </button>
+                {/* Con pasos, se vuelve a pendiente desmarcando el último paso */}
+                {subtasks.length === 0 && (
+                  <button type="button" className="btn btn--link" onClick={() => uncomplete(topic)}>
+                    Marcar como pendiente
+                  </button>
+                )}
               </>
             )}
           </div>

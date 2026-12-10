@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { parseRoadmap, RoadmapImportError, resolveSheetReference, splitLinks, type SheetRows } from './parse-roadmap.ts';
+import {
+  parseRoadmap,
+  RoadmapImportError,
+  resolveSheetReference,
+  splitLinks,
+  titleFromLink,
+  type SheetRows,
+} from './parse-roadmap.ts';
 
 const HEADER = ['Id', 'Fase', 'Prioridad', 'Tema', 'Descripción', 'Enlace', 'Tipo'];
 const SUB_HEADER = ['Paso', 'Bloque', 'Tarea', 'Documentación'];
@@ -73,6 +80,35 @@ describe('parseRoadmap', () => {
     expect(topic.subtasksSource).toBe('Laboratorio Postman');
     expect(topic.subtasks?.map((s) => s.id)).toEqual(['23.1', '23.2']);
     expect(topic.subtasks?.[0]).toMatchObject({ block: 'Preparación', links: ['https://example.com/limits'] });
+  });
+
+  it('une en una caja con pasos los temas consecutivos que comparten enlace', () => {
+    const tp = 'https://trailhead.salesforce.com/content/learn/projects/set-up-a-loyalty-program';
+    const roadmap = parseRoadmap(
+      [
+        main([
+          ['9', 'Loyalty', 'Obligatorio', 'Currencies', 'Desc A', tp, 'Proyecto'],
+          ['10', 'Loyalty', 'Obligatorio', 'Benefits', 'Desc B', tp, 'Proyecto'],
+          ['11', 'Loyalty', 'Recomendado', 'Otro', '', 'https://example.com', 'Módulo'],
+          ['12', 'Loyalty', 'Obligatorio', 'Members', '', tp, 'Proyecto'],
+        ]),
+      ],
+      'test.xlsx',
+    );
+    const topics = roadmap.phases[0]!.topics;
+    expect(topics.map((t) => t.id)).toEqual([9, 11, 12]);
+    expect(topics[0]).toMatchObject({ title: 'Set up a loyalty program', links: [tp], type: 'project' });
+    expect(topics[0]!.subtasks).toEqual([
+      { id: '9.1', step: 1, block: '', title: 'Currencies', description: 'Desc A', links: [] },
+      { id: '9.2', step: 2, block: '', title: 'Benefits', description: 'Desc B', links: [] },
+    ]);
+    expect(topics[2]!.subtasks).toBeUndefined();
+  });
+
+  it('titleFromLink pone siglas en mayúsculas', () => {
+    expect(
+      titleFromLink('https://trailhead.salesforce.com/content/learn/modules/loyalty-management-and-cdp-integration'),
+    ).toBe('Loyalty management and CDP integration');
   });
 
   it('ignora filas vacías', () => {

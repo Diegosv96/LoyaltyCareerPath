@@ -94,62 +94,74 @@
         },
         {
           "id": 9,
-          "title": "Loyalty Program, Currencies y Tiers",
-          "description": "Creación del programa de fidelización, monedas Qualifying y Non-Qualifying, Tier Groups, niveles y configuración de la caducidad de puntos.",
+          "title": "Set up a loyalty program",
+          "description": "",
           "priority": "required",
           "type": "project",
           "links": [
             "https://trailhead.salesforce.com/es/content/learn/projects/set-up-a-loyalty-program"
-          ]
-        },
-        {
-          "id": 10,
-          "title": "Benefits y Partners",
-          "description": "Creación de beneficios, asignación de beneficios a niveles, configuración de partners y asociación de productos al programa.",
-          "priority": "required",
-          "type": "project",
-          "links": [
-            "https://trailhead.salesforce.com/es/content/learn/projects/set-up-a-loyalty-program"
-          ]
-        },
-        {
-          "id": 11,
-          "title": "Vouchers y Quick Promotions",
-          "description": "Creación de Voucher Definitions y promociones sencillas mediante asistentes de configuración. Definición de recompensas mediante puntos y cupones.",
-          "priority": "required",
-          "type": "project",
-          "links": [
-            "https://trailhead.salesforce.com/es/content/learn/projects/set-up-a-loyalty-program"
-          ]
-        },
-        {
-          "id": 12,
-          "title": "Members y Transaction Journals",
-          "description": "Alta de miembros, creación de grupos de miembros, registro de transacciones y comprobación de las recompensas obtenidas.",
-          "priority": "required",
-          "type": "project",
-          "links": [
-            "https://trailhead.salesforce.com/es/content/learn/projects/set-up-a-loyalty-program"
+          ],
+          "subtasks": [
+            {
+              "id": "9.1",
+              "step": 1,
+              "block": "",
+              "title": "Loyalty Program, Currencies y Tiers",
+              "description": "Creación del programa de fidelización, monedas Qualifying y Non-Qualifying, Tier Groups, niveles y configuración de la caducidad de puntos.",
+              "links": []
+            },
+            {
+              "id": "9.2",
+              "step": 2,
+              "block": "",
+              "title": "Benefits y Partners",
+              "description": "Creación de beneficios, asignación de beneficios a niveles, configuración de partners y asociación de productos al programa.",
+              "links": []
+            },
+            {
+              "id": "9.3",
+              "step": 3,
+              "block": "",
+              "title": "Vouchers y Quick Promotions",
+              "description": "Creación de Voucher Definitions y promociones sencillas mediante asistentes de configuración. Definición de recompensas mediante puntos y cupones.",
+              "links": []
+            },
+            {
+              "id": "9.4",
+              "step": 4,
+              "block": "",
+              "title": "Members y Transaction Journals",
+              "description": "Alta de miembros, creación de grupos de miembros, registro de transacciones y comprobación de las recompensas obtenidas.",
+              "links": []
+            }
           ]
         },
         {
           "id": 13,
-          "title": "Loyalty Program Processes y Loyalty Process Rules",
-          "description": "Configuración manual de procesos de acumulación, reglas, condiciones y acciones para asignar puntos a los miembros.",
+          "title": "Create an accrual process using promotion setup",
+          "description": "",
           "priority": "required",
           "type": "project",
           "links": [
             "https://trailhead.salesforce.com/es/content/learn/projects/create-an-accrual-process-using-promotion-setup"
-          ]
-        },
-        {
-          "id": 14,
-          "title": "Retos y Engagement Attributes",
-          "description": "Creación de retos (Engagement Attributes), periodos de reinicio, seguimiento del progreso de los miembros y emisión de recompensas.",
-          "priority": "required",
-          "type": "project",
-          "links": [
-            "https://trailhead.salesforce.com/es/content/learn/projects/create-an-accrual-process-using-promotion-setup"
+          ],
+          "subtasks": [
+            {
+              "id": "13.1",
+              "step": 1,
+              "block": "",
+              "title": "Loyalty Program Processes y Loyalty Process Rules",
+              "description": "Configuración manual de procesos de acumulación, reglas, condiciones y acciones para asignar puntos a los miembros.",
+              "links": []
+            },
+            {
+              "id": "13.2",
+              "step": 2,
+              "block": "",
+              "title": "Retos y Engagement Attributes",
+              "description": "Creación de retos (Engagement Attributes), periodos de reinicio, seguimiento del progreso de los miembros y emisión de recompensas.",
+              "links": []
+            }
           ]
         },
         {
@@ -356,22 +368,30 @@
       "topics": [
         {
           "id": 24,
-          "title": "Loyalty Management y Data Cloud",
-          "description": "Integración de Loyalty con Data Cloud: segmentos de miembros, promociones dirigidas y procesamiento de transaction journals.",
+          "title": "Loyalty management and CDP integration",
+          "description": "",
           "priority": "required",
           "type": "module",
           "links": [
             "https://trailhead.salesforce.com/content/learn/modules/loyalty-management-and-cdp-integration"
-          ]
-        },
-        {
-          "id": 25,
-          "title": "Data Processing Engine",
-          "description": "Creación de DPEs, configuración de nodos, fuentes de datos, joins, filtros, agregaciones, escritura de resultados, ejecución y monitorización",
-          "priority": "required",
-          "type": "module",
-          "links": [
-            "https://trailhead.salesforce.com/content/learn/modules/loyalty-management-and-cdp-integration"
+          ],
+          "subtasks": [
+            {
+              "id": "24.1",
+              "step": 1,
+              "block": "",
+              "title": "Loyalty Management y Data Cloud",
+              "description": "Integración de Loyalty con Data Cloud: segmentos de miembros, promociones dirigidas y procesamiento de transaction journals.",
+              "links": []
+            },
+            {
+              "id": "24.2",
+              "step": 2,
+              "block": "",
+              "title": "Data Processing Engine",
+              "description": "Creación de DPEs, configuración de nodos, fuentes de datos, joins, filtros, agregaciones, escritura de resultados, ejecución y monitorización",
+              "links": []
+            }
           ]
         }
       ]

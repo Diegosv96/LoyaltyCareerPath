@@ -56,29 +56,45 @@ interface Topic {
 ```
 - La lógica de parseo es pura y vive en `scripts/lib/parse-roadmap.ts` (testeada). `scripts/import-excel.ts` solo lee el Excel con ExcelJS y escribe el JSON.
 - Una referencia a otra hoja puede escribirse como `hoja N` (posición, empezando en 1) o con el nombre exacto de la hoja.
+- **Temas que comparten enlace** (normalmente una celda de "Enlace" combinada en el Excel) se unen en una sola caja (`groupSharedLinks`):
+  - solo se unen si son consecutivos y de la misma fase;
+  - cada tema original pasa a ser un paso, con su título y descripción;
+  - la caja conserva el Id del primer tema;
+  - el título sale del enlace de Trailhead (`titleFromLink`).
 - `exceljs` es una dependencia solo de desarrollo y se usa en local sobre el Excel del repo. Sus avisos de `npm audit` no afectan a la web publicada.
 
 ## Funcionalidad de la web
 
-- **Fases como franjas de fondo**: cada fase es una franja a lo ancho de la página con el color de la fase (`phaseColor` en `src/lib/roadmap.ts`) y su título como texto. **Las fases no son cajas.**
-- **Camino**: una línea central del color de la fase. Los temas alternan a izquierda y derecha, uno por fila, con un punto en la línea y un número de orden. Layout en CSS puro, sin SVG ni medidas. En móvil el camino pasa a la izquierda.
+Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores tipo "3 de 7" ni descripciones del funcionamiento.
+
+- **Cabecera**: título e ilustración de fidelización (SVG propio, `Illustrations.tsx`).
+- **Barra fija**: solo la barra de progreso con el porcentaje y un botón para reiniciar.
+- **Fases como franjas de fondo**: cada fase es una franja a lo ancho de la página con su color (`phaseColor`), un icono temático (`PhaseIcon`) y una marca de agua. **Las fases no son cajas.**
+- **Camino sinuoso con flechas**:
+  - las cajas se reparten en 4 carriles (`path__item--lane-N`);
+  - `RoadPath` dibuja en un SVG curvas en S con flechas entre nodos consecutivos, en este orden: temas principales → hito → extras → meta;
+  - los nodos se marcan con `data-node` y se miden con `ResizeObserver`;
+  - el tramo ya recorrido es una línea continua y el pendiente, punteada;
+  - en móvil todo va en una columna.
 - **Desbloqueo secuencial** en el orden del Excel. Cada tema tiene uno de tres estados:
   - `done`: completado;
-  - `current`: el primer tema pendiente, el único que se puede completar;
+  - `current`: el primer tema pendiente;
   - `locked`: el resto de pendientes.
-- **Caja desplegable** (acordeón, una abierta a la vez):
-  - la cabecera muestra el número, el título, el tipo y el estado;
-  - al abrirla, dentro de la propia caja, aparecen la descripción, los enlaces, la checklist de subtareas y las acciones. No hay panel lateral.
-- **Acciones según el estado**. Solo hay dos estados de progreso, pendiente y completado:
-  - `current`: **Completar**, que además abre el siguiente tema;
-  - `locked`: **Avanzar hasta aquí**, que completa todos los temas anteriores y deja este como `current`;
-  - `done`: **Marcar como pendiente**.
-- **Parte principal y extras**: las fases en las que todos los temas son `Opcional` son "Extra" y van después de un hito, "Fin del path principal · 100%".
-- **Progreso total de 0 a 150%**: la parte no opcional pesa 100 y la opcional 50. La barra es fija arriba, con una marca en el 100%. Al lado hay un botón para reiniciar el progreso.
+- **Caja desplegable** (acordeón, una abierta a la vez): el detalle se abre en la propia caja, sin panel lateral.
+- **Acciones**:
+  - **Completar**: solo en temas `current` sin pasos. Abre el siguiente tema.
+  - **Avanzar hasta aquí**: en temas `locked`, tras confirmar en un diálogo modal. Completa todos los temas anteriores.
+  - **Marcar como pendiente**: en temas `done` sin pasos.
+  - **Reiniciar**: también pide confirmación en un modal.
+- **Pasos**:
+  - van en orden: solo se puede marcar el siguiente y solo se puede desmarcar el último marcado (`canToggleSubtask`);
+  - un tema con pasos se completa al marcarlos todos, y desmarcar el último paso lo vuelve a dejar pendiente.
+- **Parte principal y extras**: las fases en las que todos los temas son `Opcional` son "Extra" y van después del hito "Meta del path principal · 100%". Al final hay un trofeo, la "Meta final · 150%".
+- **Progreso de 0 a 150%**: la parte no opcional pesa 100 y la opcional 50.
+- **Felicitación**: al cruzar el 100% y el 150% (no al cargar la página) se abre un modal con confeti y trofeo.
 - **Persistencia**:
   - `localStorage` con la clave `loyalty-path:progress:v1` y el formato `{ [topicOrSubtaskId]: 'done' }`;
-  - los Ids que ya no existen y los estados antiguos se ignoran;
-  - completar un tema completa sus subtareas, y marcar todas las subtareas completa el tema.
+  - los Ids que ya no existen se ignoran.
 
 ## Estructura prevista
 
@@ -92,7 +108,7 @@ src/
   lib/progress.ts            # lógica pura de progreso: persistir, completar/avanzar, desbloqueo, % de 0 a 150
   lib/roadmap.ts             # datos cargados, orden del path, colores de fase, temas core/extra, etiquetas
   hooks/useProgress.tsx      # ProgressProvider (context) + hook useProgress
-  components/                # PhaseBand (franja de fase), TopicCard (caja desplegable), OverallProgress, Icons
+  components/                # PhaseBand, TopicCard, RoadPath, OverallProgress, Modal (+ConfirmDialog), Celebration, Illustrations, Icons
   styles/global.css          # tokens de diseño (custom properties) y estilos
 .github/workflows/deploy.yml # build y deploy a GitHub Pages
 ```
@@ -115,7 +131,8 @@ npm run test       # Vitest: parser del Excel y lógica de progreso
 
 - TypeScript estricto. Componentes funcionales con hooks y sin librerías de estado global: basta con un context para el progreso.
 - CSS Modules o CSS plano con variables de diseño (custom properties). No hace falta Tailwind ni una librería de UI pesada.
-- El camino y los conectores se dibujan con CSS (pseudo-elementos). No uses librerías de grafos.
+- El camino se dibuja con un SVG propio (`RoadPath`). No uses librerías de grafos ni de animación.
+- Los diálogos usan `<dialog>` nativo con `showModal()` (componente `Modal`).
 - Para GitHub Pages, configura `base` en `vite.config.ts` con el nombre del repositorio.
 - Accesibilidad:
   - la cabecera de cada caja es un `button` con `aria-expanded` y `aria-controls`;

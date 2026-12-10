@@ -94,3 +94,19 @@ export function FlagIcon({ size = 28, className }: IconProps) {
     </svg>
   );
 }
+
+export function ResetIcon({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
+    </svg>
+  );
+}
+
+export function ForwardIcon({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M4 5l8 7-8 7zM13 5l8 7-8 7z" />
+    </svg>
+  );
+}

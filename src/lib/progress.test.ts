@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Topic } from '../types.ts';
 import {
   advanceTo,
+  canToggleSubtask,
   completeTopic,
   currentIndex,
   loadProgress,
@@ -116,9 +117,21 @@ describe('withSubtaskToggled', () => {
     expect(p['23']).toBe('done');
   });
 
-  it('vuelve a pendiente al desmarcar una subtarea', () => {
+  it('vuelve a pendiente al desmarcar el último paso', () => {
     const p = withSubtaskToggled({ '23.1': 'done', '23.2': 'done', '23': 'done' }, lab, '23.2');
     expect(p).toEqual({ '23.1': 'done' });
+  });
+
+  it('no deja marcar un paso si el anterior no está hecho', () => {
+    expect(canToggleSubtask({}, lab, '23.2')).toBe(false);
+    expect(withSubtaskToggled({}, lab, '23.2')).toEqual({});
+  });
+
+  it('solo deja desmarcar el último paso marcado', () => {
+    const p = { '23.1': 'done', '23.2': 'done', '23': 'done' } as const;
+    expect(canToggleSubtask(p, lab, '23.1')).toBe(false);
+    expect(canToggleSubtask(p, lab, '23.2')).toBe(true);
+    expect(withSubtaskToggled(p, lab, '23.1')).toBe(p);
   });
 });
 

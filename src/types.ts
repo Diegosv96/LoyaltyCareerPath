@@ -7,6 +7,7 @@ export interface Subtask {
   step: number;
   block: string;
   title: string;
+  description?: string;
   links: string[];
 }
 
@@ -18,7 +19,7 @@ export interface Topic {
   priority: Priority;
   type: ItemType;
   links: string[];
-  /** Nombre de la hoja de la que salen las subtareas (p. ej. "Laboratorio Postman") */
+  /** Título de la lista de pasos: nombre de la hoja de la que salen (p. ej. "Laboratorio Postman") */
   subtasksSource?: string;
   subtasks?: Subtask[];
 }

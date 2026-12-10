@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   advanceTo,
+  canToggleSubtask,
   completeTopic,
   currentIndex,
   isDone,
@@ -26,6 +27,7 @@ interface ProgressContextValue {
   /** Completa todo lo anterior a este tema para que pase a ser el siguiente. */
   advanceTo: (topic: Topic) => void;
   toggleSubtask: (topic: Topic, subtaskId: string) => void;
+  canToggleSubtask: (topic: Topic, subtaskId: string) => boolean;
   reset: () => void;
 }
 
@@ -50,6 +52,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       uncomplete: (topic) => setProgress((p) => uncompleteTopic(p, topic)),
       advanceTo: (topic) => setProgress((p) => advanceTo(p, orderedTopics, indexOf(topic.id))),
       toggleSubtask: (topic, subtaskId) => setProgress((p) => withSubtaskToggled(p, topic, subtaskId)),
+      canToggleSubtask: (topic, subtaskId) => canToggleSubtask(progress, topic, subtaskId),
       reset: () => setProgress({}),
     };
   }, [progress]);

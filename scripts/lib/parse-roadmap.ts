@@ -208,5 +208,65 @@ export function parseRoadmap(sheets: SheetRows[], source: string): Roadmap {
   });
 
   if (problems.length) throw new RoadmapImportError(problems);
-  return { source, phases };
+  return { source, phases: phases.map((p) => ({ ...p, topics: groupSharedLinks(p.topics) })) };
+}
+
+const PRIORITY_RANK: Priority[] = ['required', 'basic', 'recommended', 'optional'];
+const ACRONYMS = new Set(['api', 'apis', 'cdp', 'dpe', 'lwc', 'soql', 'rest', 'soap', 'sdk']);
+
+/** "set-up-a-loyalty-program" -> "Set up a loyalty program" (con siglas en mayúsculas). */
+export function titleFromLink(href: string): string {
+  try {
+    const segments = new URL(href).pathname.split('/').filter(Boolean);
+    // En Trailhead el nombre del módulo o proyecto va justo después de /modules/ o /projects/.
+    const idx = segments.findIndex((s) => s === 'modules' || s === 'projects');
+    const slug = (idx >= 0 ? segments[idx + 1] : segments.at(-1)) ?? '';
+    const words = decodeURIComponent(slug).split(/[-_]+/).filter(Boolean);
+    return words
+      .map((w, i) => (ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : i === 0 ? w[0]!.toUpperCase() + w.slice(1) : w))
+      .join(' ');
+  } catch {
+    return href;
+  }
+}
+
+/**
+ * Une en una sola caja los temas consecutivos de una fase que comparten el mismo enlace
+ * (en el Excel suele ser una celda de "Enlace" combinada). Cada tema pasa a ser un paso.
+ * El tema resultante conserva el Id del primero, para que el progreso tenga una clave estable.
+ */
+export function groupSharedLinks(topics: Topic[]): Topic[] {
+  const result: Topic[] = [];
+  const key = (t: Topic) => (t.subtasks || t.links.length === 0 ? '' : t.links.join(' '));
+
+  for (let i = 0; i < topics.length; ) {
+    const first = topics[i]!;
+    let j = i + 1;
+    while (j < topics.length && key(first) && key(topics[j]!) === key(first)) j++;
+    const members = topics.slice(i, j);
+
+    if (members.length === 1) {
+      result.push(first);
+    } else {
+      const priority = PRIORITY_RANK.find((p) => members.some((m) => m.priority === p)) ?? first.priority;
+      result.push({
+        id: first.id,
+        title: titleFromLink(first.links[0]!),
+        description: '',
+        priority,
+        type: members.some((m) => m.type === 'project') ? 'project' : first.type,
+        links: first.links,
+        subtasks: members.map((m, n) => ({
+          id: `${first.id}.${n + 1}`,
+          step: n + 1,
+          block: '',
+          title: m.title,
+          description: m.description,
+          links: [],
+        })),
+      });
+    }
+    i = j;
+  }
+  return result;
 }

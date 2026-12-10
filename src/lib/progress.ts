@@ -76,8 +76,24 @@ export function advanceTo(progress: ProgressMap, ordered: Topic[], index: number
   return next;
 }
 
-/** Marca o desmarca una subtarea. Con todas hechas el tema se completa; si falta alguna, queda pendiente. */
+/**
+ * Los pasos van en orden: solo se puede marcar el siguiente pendiente
+ * (todos los anteriores hechos) y solo se puede desmarcar el último marcado.
+ */
+export function canToggleSubtask(progress: ProgressMap, topic: Topic, subtaskId: string): boolean {
+  const subtasks = topic.subtasks ?? [];
+  const i = subtasks.findIndex((s) => s.id === subtaskId);
+  if (i === -1) return false;
+  if (isDone(progress, subtaskId)) return subtasks.slice(i + 1).every((s) => !isDone(progress, s.id));
+  return subtasks.slice(0, i).every((s) => isDone(progress, s.id));
+}
+
+/**
+ * Marca o desmarca un paso (respetando el orden). Con todos hechos el tema se completa;
+ * si falta alguno, queda pendiente.
+ */
 export function withSubtaskToggled(progress: ProgressMap, topic: Topic, subtaskId: string): ProgressMap {
+  if (!canToggleSubtask(progress, topic, subtaskId)) return progress;
   const next: ProgressMap = { ...progress };
   if (next[subtaskId] === 'done') delete next[subtaskId];
   else next[subtaskId] = 'done';
