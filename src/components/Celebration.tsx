@@ -40,18 +40,15 @@ interface CelebrationProps {
   kind: CelebrationKind | null;
   onClose: () => void;
   onGoToExtras: () => void;
-  /** Porcentaje actual: al alcanzar un hito puede no llegar al 100% o al 150% si quedan Recomendados. */
-  percent: number;
 }
 
-export function Celebration({ kind, onClose, onGoToExtras, percent }: CelebrationProps) {
+export function Celebration({ kind, onClose, onGoToExtras }: CelebrationProps) {
   return (
     <Modal open={kind !== null} onClose={onClose} labelledBy="celebration-title" className="modal--celebration">
       {kind && (
         <>
           <Confetti />
           <TrophyIllustration className="celebration__trophy" />
-          <p className="celebration__badge">{percent}%</p>
           <h2 id="celebration-title" className="modal__title celebration__title">
             {kind === 'all' ? '¡Eres un Loyalty Master!' : '¡Enhorabuena, Loyalty Pro!'}
           </h2>

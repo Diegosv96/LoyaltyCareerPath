@@ -90,7 +90,7 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
   - al completar un tema se abre el siguiente paso del camino, que es el primer tema pendiente que no es Recomendado.
 - **Caja desplegable** (acordeón, una abierta a la vez): el detalle se abre en la propia caja, sin panel lateral.
 - **Prioridad visible**: cada caja lleva una pestaña en el borde superior (`.priority` + `PriorityIcon`) con icono y color: Básico (gris azulado, bloques), Obligatorio (amarillo, estrella), Recomendado (verde, pulgar), Opcional (blanca discontinua, +).
-- **Títulos de enlaces**: `describeLink` (`src/lib/roadmap.ts`) deriva el título del enlace; para URLs sin slug legible o con un nombre poco claro se usa `KNOWN_TITLES` (p. ej. la extensión de Chrome → "Salesforce Inspector", `starting_force_com` → "Starting Salesforce").
+- **Títulos de enlaces**: `describeLink` (`src/lib/roadmap.ts`) deriva el título del enlace; para URLs sin slug legible o con un nombre poco claro se usa `KNOWN_TITLES` (p. ej. la extensión de Chrome → "Salesforce Inspector", `starting_force_com` → "Starting Salesforce", el artículo de Medium sobre OAuth → "Understanding Salesforce Oauth 2.0").
 - **Acciones**:
   - **Completar**: solo en temas `current` sin pasos. Abre el siguiente paso del camino.
   - **Avanzar hasta aquí**: en temas `locked`, tras confirmar en un diálogo modal. Completa todos los temas anteriores, Recomendados incluidos.
@@ -99,7 +99,7 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
 - **Pasos**:
   - van en orden: solo se puede marcar el siguiente y solo se puede desmarcar el último marcado (`canToggleSubtask`);
   - un tema con pasos se completa al marcarlos todos, y desmarcar el último paso lo vuelve a dejar pendiente.
-- **Parte principal y extras**: las fases con algún tema `Opcional` y ninguno `Básico` ni `Obligatorio` son "Extra" (`isExtraPhase`). Pueden incluir temas `Recomendado`. Sus cajas llevan borde discontinuo (`topic--extra`). Estas fases van después del hito "Loyalty Pro · 100%". Al final hay un trofeo, el hito "Loyalty Master · 150%".
+- **Parte principal y extras**: las fases con algún tema `Opcional` y ninguno `Básico` ni `Obligatorio` son "Extra" (`isExtraPhase`). Pueden incluir temas `Recomendado`. Sus cajas llevan borde discontinuo (`topic--extra`). Estas fases van después del hito "Loyalty Pro". Al final hay un trofeo, el hito "Loyalty Master". Los hitos y la felicitación no muestran porcentaje.
 - **Progreso de 0 a 150%**: la parte principal pesa 100 (`coreTopics`) y la extra 50 (`extraTopics`). Los Recomendados cuentan en la parte en la que están.
 - **Hitos** (`milestoneReached`): "Loyalty Pro" y "Loyalty Master" se alcanzan al completar los temas por los que pasa el camino, es decir, sin contar los Recomendados, aunque el porcentaje no llegue al 100% o al 150%. Alcanzarlos no completa nada.
 - **Felicitación**: al alcanzar cada hito (no al cargar la página) se abre un modal con confeti y trofeo.

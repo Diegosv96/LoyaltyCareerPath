@@ -769,12 +769,6 @@ button {
   line-height: 1.2;
 }
 
-.milestone__percent {
-  font-size: 2.2rem;
-  font-weight: 900;
-  line-height: 1.1;
-  color: #ffe07a;
-}
 
 /* ---------- Meta final ---------- */
 .finish {
@@ -814,11 +808,6 @@ button {
   color: var(--navy);
 }
 
-.finish__percent {
-  font-size: 1.8rem;
-  font-weight: 900;
-  color: var(--gold);
-}
 
 .footer {
   padding: 16px 16px 32px;
@@ -911,16 +900,6 @@ button {
   animation: bounce 2s ease-in-out infinite;
 }
 
-.celebration__badge {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 2px 14px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 900;
-}
 
 .celebration__title {
   font-size: 1.6rem;

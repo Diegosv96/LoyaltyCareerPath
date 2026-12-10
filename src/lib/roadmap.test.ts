@@ -20,6 +20,14 @@ describe('describeLink', () => {
     );
   });
 
+  it('muestra "Understanding Salesforce Oauth 2.0" para el artículo de Medium', () => {
+    expect(
+      describeLink(
+        'https://medium.com/@dcheng_93016/understanding-salesforce-oauth-2-0-flows-a-practical-guide-ab2986eca610',
+      ).title,
+    ).toBe('Understanding Salesforce Oauth 2.0');
+  });
+
   it('deriva el título del último segmento en Trailhead', () => {
     expect(describeLink('https://trailhead.salesforce.com/content/learn/modules/data_modeling')).toEqual({
       source: 'Trailhead',

@@ -165,7 +165,6 @@ export default function App() {
             <h2 id="milestone-title" className="milestone__title">
               {coreFinished ? '¡Loyalty Pro!' : 'Loyalty Pro'}
             </h2>
-            <p className="milestone__percent">100%</p>
           </div>
         </section>
 
@@ -177,7 +176,6 @@ export default function App() {
             <h2 id="finish-title" className="finish__title">
               {allFinished ? '¡Loyalty Master!' : 'Loyalty Master'}
             </h2>
-            <p className="finish__percent">150%</p>
           </div>
         </section>
       </main>
@@ -187,7 +185,7 @@ export default function App() {
       </footer>
 
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
-      <Celebration kind={celebration} onClose={() => setCelebration(null)} onGoToExtras={goToExtras} percent={percent} />
+      <Celebration kind={celebration} onClose={() => setCelebration(null)} onGoToExtras={goToExtras} />
     </>
   );
 }
