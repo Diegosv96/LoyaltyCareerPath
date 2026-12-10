@@ -1,0 +1,493 @@
+{
+  "source": "docs/NaveLoyalty.xlsx",
+  "phases": [
+    {
+      "id": "fundamentos-core",
+      "title": "Fundamentos Core",
+      "topics": [
+        {
+          "id": 1,
+          "title": "Salesforce Platform Basics",
+          "description": "Qué es la plataforma, objetos estándar, apps, navegación por Setup y conceptos básicos",
+          "priority": "basic",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/starting_force_com"
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Data Modeling",
+          "description": "Objetos estándar y personalizados, campos, relaciones lookup y master-detail, Schema Builder",
+          "priority": "basic",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/data_modeling"
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Data Security",
+          "description": "Perfiles, permission sets, sharing y seguridad a nivel de campo",
+          "priority": "basic",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/data_security"
+          ]
+        },
+        {
+          "id": 4,
+          "title": "Data Management",
+          "description": "Importación y exportación con Salesforce Inspector y Data Loader",
+          "priority": "basic",
+          "type": "module",
+          "links": [
+            "https://chromewebstore.google.com/detail/salesforce-inspector-relo/hpijlohoihegkfehhibggnkbjhoemldh",
+            "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_data_management"
+          ]
+        },
+        {
+          "id": 5,
+          "title": "SOQL",
+          "description": "Consultas SOQL para revisar datos",
+          "priority": "basic",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/soql-for-admins"
+          ]
+        },
+        {
+          "id": 6,
+          "title": "Flow Builder",
+          "description": "Conceptos de Flow",
+          "priority": "basic",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/flow-basics"
+          ]
+        },
+        {
+          "id": 7,
+          "title": "Record-Triggered Flows",
+          "description": "Flows que se ejecutan al crear o modificar registros",
+          "priority": "basic",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loyalty-management",
+      "title": "Loyalty Management",
+      "topics": [
+        {
+          "id": 8,
+          "title": "Introducción a Loyalty Management",
+          "description": "Qué es un programa de fidelización, qué objetivos tiene, cómo funciona y cuáles son sus principales componentes.",
+          "priority": "required",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/loyalty-programs-and-loyalty-management"
+          ]
+        },
+        {
+          "id": 9,
+          "title": "Loyalty Program, Currencies y Tiers",
+          "description": "Creación del programa de fidelización, monedas Qualifying y Non-Qualifying, Tier Groups, niveles y configuración de la caducidad de puntos.",
+          "priority": "required",
+          "type": "project",
+          "links": [
+            "https://trailhead.salesforce.com/es/content/learn/projects/set-up-a-loyalty-program"
+          ]
+        },
+        {
+          "id": 10,
+          "title": "Benefits y Partners",
+          "description": "Creación de beneficios, asignación de beneficios a niveles, configuración de partners y asociación de productos al programa.",
+          "priority": "required",
+          "type": "project",
+          "links": [
+            "https://trailhead.salesforce.com/es/content/learn/projects/set-up-a-loyalty-program"
+          ]
+        },
+        {
+          "id": 11,
+          "title": "Vouchers y Quick Promotions",
+          "description": "Creación de Voucher Definitions y promociones sencillas mediante asistentes de configuración. Definición de recompensas mediante puntos y cupones.",
+          "priority": "required",
+          "type": "project",
+          "links": [
+            "https://trailhead.salesforce.com/es/content/learn/projects/set-up-a-loyalty-program"
+          ]
+        },
+        {
+          "id": 12,
+          "title": "Members y Transaction Journals",
+          "description": "Alta de miembros, creación de grupos de miembros, registro de transacciones y comprobación de las recompensas obtenidas.",
+          "priority": "required",
+          "type": "project",
+          "links": [
+            "https://trailhead.salesforce.com/es/content/learn/projects/set-up-a-loyalty-program"
+          ]
+        },
+        {
+          "id": 13,
+          "title": "Loyalty Program Processes y Loyalty Process Rules",
+          "description": "Configuración manual de procesos de acumulación, reglas, condiciones y acciones para asignar puntos a los miembros.",
+          "priority": "required",
+          "type": "project",
+          "links": [
+            "https://trailhead.salesforce.com/es/content/learn/projects/create-an-accrual-process-using-promotion-setup"
+          ]
+        },
+        {
+          "id": 14,
+          "title": "Retos y Engagement Attributes",
+          "description": "Creación de retos (Engagement Attributes), periodos de reinicio, seguimiento del progreso de los miembros y emisión de recompensas.",
+          "priority": "required",
+          "type": "project",
+          "links": [
+            "https://trailhead.salesforce.com/es/content/learn/projects/create-an-accrual-process-using-promotion-setup"
+          ]
+        },
+        {
+          "id": 15,
+          "title": "Promotion Setup",
+          "description": "Cómo Promotion Setup genera los procesos y reglas de Loyalty y qué plantillas de procesos existen (Enroll in Promotion, Get Member Promotions…).",
+          "priority": "recommended",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/promotion-setup-quick-look"
+          ]
+        },
+        {
+          "id": 16,
+          "title": "Batch Management y Decision Tables",
+          "description": "Procesamiento masivo de transacciones, funcionamiento de Batch Jobs, tablas de decisión, planificación mediante Flows e introducción a DPE.",
+          "priority": "required",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/es/content/learn/modules/loyalty-rules-management-and-processing"
+          ]
+        },
+        {
+          "id": 17,
+          "title": "Global Promotions Management in Loyalty",
+          "description": "Promotion Console, asistente de creación, calendario de promociones y promociones para miembros y no miembros.",
+          "priority": "recommended",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/global-promotions-management-in-loyalty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apis-e-integracion-loyalty",
+      "title": "APIs e integración Loyalty",
+      "topics": [
+        {
+          "id": 18,
+          "title": "API Basics",
+          "description": "Tipos de API de Salesforce (REST, SOAP, Bulk, Streaming), límites y cuándo usar cada una.",
+          "priority": "required",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/es/content/learn/modules/api_basics/api_basics_overview"
+          ]
+        },
+        {
+          "id": 19,
+          "title": "External Client App Basics",
+          "description": "Cómo se autentica un sistema externo: External Client Apps, flujos OAuth (Client Credentials, Authorization Code) y separación de roles entre desarrollador y administrador.",
+          "priority": "required",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/es/content/learn/modules/external-client-app-basics/use-external-client-apps-when-connected-apps-wont-do"
+          ]
+        },
+        {
+          "id": 20,
+          "title": "Connect Postman to Salesforce",
+          "description": "Crear una External Client App, configurar CORS, hacer fork de la colección 'Salesforce Platform APIs', obtener el token OAuth (Authorization Code con PKCE) y lanzar las primeras peticiones (GET Limits, POST Account).",
+          "priority": "required",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/projects/quick-start-connect-postman-to-salesforce"
+          ]
+        },
+        {
+          "id": 21,
+          "title": "Loyalty Management Developer Guide: REST APIs",
+          "description": "Documentación oficial de las Connect REST APIs de Loyalty (inscripción, perfil de miembro, procesos, vouchers, historial…). Es la referencia para montar las peticiones en Postman.",
+          "priority": "required",
+          "type": "docs",
+          "links": [
+            "https://developer.salesforce.com/docs/atlas.en-us.loyalty.meta/loyalty/loyalty_management_apis.htm"
+          ]
+        },
+        {
+          "id": 22,
+          "title": "Loyalty Management: acciones invocables",
+          "description": "Acciones estándar de Loyalty que se pueden llamar desde Flow o desde la REST API (/actions/standard/…).",
+          "priority": "recommended",
+          "type": "docs",
+          "links": [
+            "https://developer.salesforce.com/docs/marketing/loyalty-api/guide/loyalty-mgt-actions-parent.html"
+          ]
+        },
+        {
+          "id": 23,
+          "title": "Laboratorio Postman",
+          "description": "Completar proyecto del Laboratorio Postman",
+          "priority": "required",
+          "type": "project",
+          "links": [],
+          "subtasksSource": "Laboratorio Postman",
+          "subtasks": [
+            {
+              "id": "23.1",
+              "step": 1,
+              "block": "Preparación",
+              "title": "Conectar Postman con el Playground y probar GET /limits",
+              "links": [
+                "https://trailhead.salesforce.com/content/learn/projects/quick-start-connect-postman-to-salesforce"
+              ]
+            },
+            {
+              "id": "23.2",
+              "step": 2,
+              "block": "Query",
+              "title": "Sacar con api query los IDs de LoyaltyProgram, LoyaltyProgramMember, JournalType y JournalSubType",
+              "links": [
+                "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/resources_query.htm"
+              ]
+            },
+            {
+              "id": "23.3",
+              "step": 3,
+              "block": "Accrual",
+              "title": "Crear el transaction journal de tipo Accrual en estado Pending con el api de sobjects",
+              "links": [
+                "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/dome_sobject_create.htm"
+              ]
+            },
+            {
+              "id": "23.4",
+              "step": 4,
+              "block": "Accrual",
+              "title": "Simular la transacción para ver el resultado",
+              "links": [
+                "https://developer.salesforce.com/docs/atlas.en-us.loyalty.meta/loyalty/connect_resources_loyalty_program_process_simulation.htm"
+              ]
+            },
+            {
+              "id": "23.5",
+              "step": 5,
+              "block": "Accrual",
+              "title": "Procesar la transacción con el api de program process",
+              "links": [
+                "https://developer.salesforce.com/docs/atlas.en-us.loyalty.meta/loyalty/loyalty_actions_run_program_process_for_transaction_journal.htm"
+              ]
+            },
+            {
+              "id": "23.6",
+              "step": 6,
+              "block": "Redemption",
+              "title": "Procesar y crear transacción en real-time con el api de procesamiento",
+              "links": [
+                "https://developer.salesforce.com/docs/atlas.en-us.loyalty.meta/loyalty/connect_resources_loyalty_program_realtime.htm"
+              ]
+            },
+            {
+              "id": "23.7",
+              "step": 7,
+              "block": "Procesamiento",
+              "title": "Crear flow Trigger para procesar las transacciones de forma asíncrona cuando se creen en el sistema",
+              "links": [
+                "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger.htm&type=5"
+              ]
+            },
+            {
+              "id": "23.8",
+              "step": 8,
+              "block": "Composite",
+              "title": "Crear una lista de transactions y que se procesen automáticamente con el trigger-flow",
+              "links": [
+                "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/resources_composite_sobjects_collections_create.htm"
+              ]
+            },
+            {
+              "id": "23.9",
+              "step": 9,
+              "block": "Batch",
+              "title": "Crear un batch en Setup - Batch Management para procesar transacciones que se ejecute desde un flow schedule",
+              "links": [
+                "https://developer.salesforce.com/docs/industries/industries-common-dev/guide/batch.html"
+              ]
+            },
+            {
+              "id": "23.10",
+              "step": 10,
+              "block": "Bulk API 2.0",
+              "title": "Crear transacciones de forma masiva cargando un job con la bulk api y que se procesen por el batch de procesmiento",
+              "links": [
+                "https://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch/walkthrough_upload_data.htm"
+              ]
+            },
+            {
+              "id": "23.11",
+              "step": 11,
+              "block": "Transaction History",
+              "title": "Consultar el histórico de transacciones de un miembro",
+              "links": [
+                "https://developer.salesforce.com/docs/marketing/loyalty-api/guide/connect-resources-transaction-history.html"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entorno-loyalty",
+      "title": "Entorno Loyalty",
+      "topics": [
+        {
+          "id": 24,
+          "title": "Loyalty Management y Data Cloud",
+          "description": "Integración de Loyalty con Data Cloud: segmentos de miembros, promociones dirigidas y procesamiento de transaction journals.",
+          "priority": "required",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/loyalty-management-and-cdp-integration"
+          ]
+        },
+        {
+          "id": 25,
+          "title": "Data Processing Engine",
+          "description": "Creación de DPEs, configuración de nodos, fuentes de datos, joins, filtros, agregaciones, escritura de resultados, ejecución y monitorización",
+          "priority": "required",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/loyalty-management-and-cdp-integration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desarrollo-tecnico",
+      "title": "Desarrollo técnico",
+      "topics": [
+        {
+          "id": 26,
+          "title": "Apex Basics & Database",
+          "description": "Sintaxis de Apex, sObjects, DML, SOQL y SOSL desde código",
+          "priority": "optional",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/apex_database"
+          ]
+        },
+        {
+          "id": 27,
+          "title": "Apex Triggers",
+          "description": "Triggers before/after y bulkificación",
+          "priority": "optional",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/apex_triggers"
+          ]
+        },
+        {
+          "id": 28,
+          "title": "Asynchronous Apex",
+          "description": "Future, Queueable, Batch y Scheduled Apex, y monitorización de jobs",
+          "priority": "optional",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/asynchronous_apex"
+          ]
+        },
+        {
+          "id": 29,
+          "title": "Apex Testing",
+          "description": "Clases de test",
+          "priority": "optional",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/apex_testing"
+          ]
+        },
+        {
+          "id": 30,
+          "title": "Apex Integration Services",
+          "description": "Callouts REST/SOAP desde Apex y exponer servicios REST",
+          "priority": "optional",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/apex_integration_services"
+          ]
+        },
+        {
+          "id": 31,
+          "title": "Lightning Web Components Basics",
+          "description": "Estructura de un LWC (HTML, JS y metadatos)",
+          "priority": "optional",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/lightning-web-components-basics"
+          ]
+        },
+        {
+          "id": 32,
+          "title": "LWC y datos de Salesforce",
+          "description": "Lightning Data Service, @wire y llamadas a Apex desde un LWC",
+          "priority": "optional",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/lightning-web-components-and-salesforce-data"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desarrollo-tecnico-avanzado",
+      "title": "Desarrollo técnico avanzado",
+      "topics": [
+        {
+          "id": 33,
+          "title": "Apex Enterprise Patterns: Service Layer",
+          "description": "Patrón de capa de servicio: dónde poner la lógica de negocio para reutilizarla desde triggers, LWC, APIs y batch.",
+          "priority": "optional",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/apex_patterns_sl"
+          ]
+        },
+        {
+          "id": 34,
+          "title": "Apex Enterprise Patterns: Domain & Selector Layers",
+          "description": "Capas Domain (lógica por objeto y trigger handler) y Selector (consultas centralizadas).",
+          "priority": "optional",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/modules/apex_patterns_dsl"
+          ]
+        },
+        {
+          "id": 35,
+          "title": "Patrones de diseño en programación y librería fflib para salesforce",
+          "description": "Documentación de los principales patrones de diseño en programación y repositorio que implementan los módulos anteriores en apex",
+          "priority": "optional",
+          "type": "docs",
+          "links": [
+            "https://refactoring.guru/es/design-patterns",
+            "https://github.com/apex-enterprise-patterns/fflib-apex-common"
+          ]
+        }
+      ]
+    }
+  ]
+}
