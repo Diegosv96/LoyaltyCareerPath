@@ -213,11 +213,12 @@
         {
           "id": 19,
           "title": "External Client App Basics",
-          "description": "Cómo se autentica un sistema externo: External Client Apps, flujos OAuth (Client Credentials, Authorization Code) y separación de roles entre desarrollador y administrador.",
+          "description": "Cómo se autentica un sistema externo: External Client Apps, flujos OAuth (Client Credentials, Authorization Code), artículo y documentación oficial.",
           "priority": "required",
-          "type": "module",
+          "type": "docs",
           "links": [
-            "https://trailhead.salesforce.com/es/content/learn/modules/external-client-app-basics/use-external-client-apps-when-connected-apps-wont-do"
+            "https://medium.com/@dcheng_93016/understanding-salesforce-oauth-2-0-flows-a-practical-guide-ab2986eca610",
+            "https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_flows.htm&type=5"
           ]
         },
         {

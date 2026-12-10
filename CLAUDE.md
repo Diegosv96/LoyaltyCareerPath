@@ -22,7 +22,7 @@ Web estática que muestra un **path de aprendizaje de Salesforce Loyalty Managem
 - `Prioridad`: `Básico`, `Obligatorio`, `Recomendado`, `Opcional`.
   - `Opcional` marca la parte extra del path.
   - `Recomendado` no bloquea el avance y el camino de puntos no pasa por él. Puede estar en la parte principal o en la extra.
-  - Solo `Básico` y `Obligatorio` de la parte principal cuentan para el 100%. Todo lo demás suma hasta el 150%.
+  - Los temas de la parte principal (Recomendados incluidos) cuentan para el 100% y los de la parte extra suman hasta el 150%.
 - `Tipo`: `Módulo`, `Proyecto`, `Documentación`. Se muestra como icono o etiqueta.
 - `Enlace`: puede estar vacío, contener **varias URLs separadas por saltos de línea** o el texto `hoja 2`. `hoja 2` significa que el tema tiene subtareas en la hoja `Laboratorio Postman`.
 
@@ -100,8 +100,9 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
   - van en orden: solo se puede marcar el siguiente y solo se puede desmarcar el último marcado (`canToggleSubtask`);
   - un tema con pasos se completa al marcarlos todos, y desmarcar el último paso lo vuelve a dejar pendiente.
 - **Parte principal y extras**: las fases con algún tema `Opcional` y ninguno `Básico` ni `Obligatorio` son "Extra" (`isExtraPhase`). Pueden incluir temas `Recomendado`. Sus cajas llevan borde discontinuo (`topic--extra`). Estas fases van después del hito "Loyalty Pro · 100%". Al final hay un trofeo, el hito "Loyalty Master · 150%".
-- **Progreso de 0 a 150%**: los temas `Básico` y `Obligatorio` de la parte principal pesan 100 (`coreTopics`). El resto pesa 50 (`extraTopics`): los Recomendados y todo lo de las fases extra. Mientras falte algún tema principal, el total no pasa de 99%.
-- **Felicitación**: al cruzar el 100% y el 150% (no al cargar la página) se abre un modal con confeti y trofeo.
+- **Progreso de 0 a 150%**: la parte principal pesa 100 (`coreTopics`) y la extra 50 (`extraTopics`). Los Recomendados cuentan en la parte en la que están.
+- **Hitos** (`milestoneReached`): "Loyalty Pro" y "Loyalty Master" se alcanzan al completar los temas por los que pasa el camino, es decir, sin contar los Recomendados, aunque el porcentaje no llegue al 100% o al 150%. Alcanzarlos no completa nada.
+- **Felicitación**: al alcanzar cada hito (no al cargar la página) se abre un modal con confeti y trofeo.
 - **Persistencia**:
   - `localStorage` con la clave `loyalty-path:progress:v1` y el formato `{ [topicOrSubtaskId]: 'done' }`;
   - los Ids que ya no existen se ignoran.

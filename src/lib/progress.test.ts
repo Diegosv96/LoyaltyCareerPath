@@ -9,6 +9,7 @@ import {
   sanitizeProgress,
   saveProgress,
   STORAGE_KEY,
+  milestoneReached,
   topicStates,
   uncompleteTopic,
   withSubtaskToggled,
@@ -105,6 +106,13 @@ describe('completar y desbloquear', () => {
       expect(topicStates(path, { '1': 'done', '5': 'done' })).toEqual(['done', 'done', 'current', 'locked']);
     });
 
+    it('el hito se alcanza sin los recomendados, y alcanzarlo no completa nada', () => {
+      const p = { '1': 'done', '2': 'done', '3': 'done' } as const;
+      expect(milestoneReached(path, p)).toBe(true);
+      expect(overallPercent(path, [], p)).toBe(75);
+      expect(milestoneReached(path, { '1': 'done', '5': 'done', '2': 'done' })).toBe(false);
+    });
+
     it('avanzar hasta aquí también completa los recomendados anteriores', () => {
       expect(advanceTo({}, path, 3)).toEqual({ '1': 'done', '5': 'done', '2': 'done' });
     });
@@ -152,12 +160,6 @@ describe('withSubtaskToggled', () => {
 });
 
 describe('overallPercent', () => {
-  it('no llega al 100% mientras falte algún tema principal, aunque haya extras hechos', () => {
-    const core = [topic(1), topic(2)];
-    const extra = [topic(5, { priority: 'recommended' })];
-    expect(overallPercent(core, extra, { '1': 'done', '5': 'done' })).toBe(99);
-    expect(overallPercent(core, extra, { '1': 'done', '2': 'done', '5': 'done' })).toBe(150);
-  });
 
   const core = [topic(1), topic(2)];
   const extra = [topic(3), lab];

@@ -35,9 +35,9 @@ describe('parte principal y extras', () => {
     expect(extraTopicIds.has(29)).toBe(true);
   });
 
-  it('los Recomendados de la parte principal no cuentan para el 100%, suman hasta el 150%', () => {
-    expect(coreTopics.some((t) => t.id === 5)).toBe(false);
-    expect(extraTopics.some((t) => t.id === 5)).toBe(true);
-    expect(coreTopics.every((t) => t.priority === 'basic' || t.priority === 'required')).toBe(true);
+  it('los Recomendados cuentan en la parte en la que están', () => {
+    expect(coreTopics.some((t) => t.id === 5)).toBe(true);
+    expect(extraTopics.some((t) => t.id === 29)).toBe(true);
+    expect(coreTopics.length + extraTopics.length).toBe(31);
   });
 });

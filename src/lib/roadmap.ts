@@ -28,15 +28,9 @@ export const extraTopicIds: ReadonlySet<number> = new Set(
   roadmap.phases.filter(isExtraPhase).flatMap((p) => p.topics.map((t) => t.id)),
 );
 
-/**
- * El 100% lo forman los temas Básico y Obligatorio de las fases principales: los que hay que hacer
- * para llegar al hito. Todo lo demás (Recomendados y extras) suma hasta el 150%.
- */
-export const coreTopics = orderedTopics.filter(
-  (t) => !extraTopicIds.has(t.id) && (t.priority === 'basic' || t.priority === 'required'),
-);
-const coreIds = new Set(coreTopics.map((t) => t.id));
-export const extraTopics = orderedTopics.filter((t) => !coreIds.has(t.id));
+/** Temas de la parte principal (cuentan para el 100%) y de la parte extra (suman hasta el 150%), Recomendados incluidos. */
+export const coreTopics = orderedTopics.filter((t) => !extraTopicIds.has(t.id));
+export const extraTopics = orderedTopics.filter((t) => extraTopicIds.has(t.id));
 
 /** Un color por fase, todos con contraste AA sobre texto blanco. */
 const PHASE_COLORS = ['#0176D3', '#7F3FD6', '#0B827C', '#B35500', '#C12F7A', '#3E5C76'];

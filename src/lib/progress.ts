@@ -116,6 +116,13 @@ export const isBlocking = (topic: Topic) => topic.priority !== 'recommended';
  * temas que bloquean por delante de él están completados; así, al completar el tema anterior a un
  * recomendado se desbloquean dos: el recomendado y el siguiente.
  */
+/**
+ * Un hito (Loyalty Pro, Loyalty Master) se alcanza al completar todos los temas que bloquean hasta él,
+ * aunque queden Recomendados pendientes: el porcentaje puede no llegar al 100% o al 150%.
+ */
+export const milestoneReached = (topics: Topic[], progress: ProgressMap) =>
+  topics.filter(isBlocking).every((t) => isDone(progress, t.id));
+
 export function topicStates(ordered: Topic[], progress: ProgressMap): TopicState[] {
   let blocked = false;
   return ordered.map((topic) => {
@@ -130,16 +137,11 @@ export function countDone(topics: Topic[], progress: ProgressMap): { done: numbe
   return { done: topics.filter((t) => isDone(progress, t.id)).length, total: topics.length };
 }
 
-/**
- * Porcentaje total de 0 a 150: la parte principal pesa 100 y los extras 50. Se redondea hacia abajo.
- * Algunos extras (Recomendados) se pueden hacer antes de terminar la parte principal: mientras falte
- * algún tema principal el total no pasa de 99, así el 100% siempre significa "path principal completado".
- */
+/** Porcentaje total de 0 a 150: la parte principal pesa 100 y los extras 50. Se redondea hacia abajo. */
 export function overallPercent(core: Topic[], extra: Topic[], progress: ProgressMap): number {
   const c = countDone(core, progress);
   const e = countDone(extra, progress);
   const value =
     (c.total ? (c.done / c.total) * CORE_WEIGHT : CORE_WEIGHT) + (e.total ? (e.done / e.total) * EXTRA_WEIGHT : 0);
-  const percent = Math.floor(value + 1e-9);
-  return c.done < c.total ? Math.min(percent, CORE_WEIGHT - 1) : percent;
+  return Math.floor(value + 1e-9);
 }

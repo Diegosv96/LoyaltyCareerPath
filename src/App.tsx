@@ -7,7 +7,7 @@ import { OverallProgress } from './components/OverallProgress.tsx';
 import { PhaseBand } from './components/PhaseBand.tsx';
 import { RoadPath, type RoadNode } from './components/RoadPath.tsx';
 import { useProgress } from './hooks/useProgress.tsx';
-import { CORE_WEIGHT, isBlocking, MAX_PERCENT, overallPercent } from './lib/progress.ts';
+import { isBlocking, milestoneReached, overallPercent } from './lib/progress.ts';
 import { coreTopics, extraTopics, isExtraPhase, orderedTopics, phaseColor, roadmap } from './lib/roadmap.ts';
 import type { Topic } from './types.ts';
 
@@ -31,15 +31,18 @@ export default function App() {
   const [celebration, setCelebration] = useState<CelebrationKind | null>(null);
 
   const percent = overallPercent(coreTopics, extraTopics, progress);
-  const coreFinished = percent >= CORE_WEIGHT;
-  const allFinished = percent >= MAX_PERCENT;
+  // Los hitos se alcanzan al completar los temas por los que pasa el camino (sin contar Recomendados),
+  // aunque el porcentaje no llegue al 100% o al 150%. Alcanzarlos no completa nada.
+  const coreFinished = milestoneReached(coreTopics, progress);
+  const allFinished = milestoneReached(orderedTopics, progress);
 
-  // Felicitación al cruzar el 100% o el 150% (no al cargar la página con el progreso ya hecho).
-  const [prevPercent, setPrevPercent] = useState(percent);
-  if (percent !== prevPercent) {
-    setPrevPercent(percent);
-    if (prevPercent < MAX_PERCENT && percent >= MAX_PERCENT) setCelebration('all');
-    else if (prevPercent < CORE_WEIGHT && percent >= CORE_WEIGHT) setCelebration('core');
+  // Felicitación al alcanzar cada hito (no al cargar la página con el progreso ya hecho).
+  const reached = allFinished ? 'all' : coreFinished ? 'core' : 'none';
+  const [prevReached, setPrevReached] = useState(reached);
+  if (reached !== prevReached) {
+    setPrevReached(reached);
+    if (reached === 'all' && prevReached !== 'all') setCelebration('all');
+    else if (reached === 'core' && prevReached === 'none') setCelebration('core');
   }
 
   const toggle = useCallback((id: number) => setOpenId((prev) => (prev === id ? null : id)), []);
@@ -184,7 +187,7 @@ export default function App() {
       </footer>
 
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
-      <Celebration kind={celebration} onClose={() => setCelebration(null)} onGoToExtras={goToExtras} />
+      <Celebration kind={celebration} onClose={() => setCelebration(null)} onGoToExtras={goToExtras} percent={percent} />
     </>
   );
 }
