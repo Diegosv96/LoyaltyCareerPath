@@ -1,5 +1,5 @@
 import type { TopicState } from '../lib/progress.ts';
-import type { ItemType } from '../types.ts';
+import type { ItemType, Priority } from '../types.ts';
 
 interface IconProps {
   size?: number;
@@ -66,6 +66,39 @@ export function StateIcon({ state, size = 20, className }: IconProps & { state: 
         <svg {...base(size)} className={className}>
           <rect x="5" y="11" width="14" height="10" rx="2" />
           <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+        </svg>
+      );
+  }
+}
+
+export function PriorityIcon({ priority, size = 12, className }: IconProps & { priority: Priority }) {
+  switch (priority) {
+    case 'basic': // bloques: los cimientos
+      return (
+        <svg {...base(size)} className={className}>
+          <path d="M3 20h18M5 20v-5h6v5M13 20v-5h6v5M8 15v-5h8v5" />
+        </svg>
+      );
+    case 'required': // estrella
+      return (
+        <svg {...base(size)} className={className}>
+          <path
+            d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"
+            fill="currentColor"
+          />
+        </svg>
+      );
+    case 'recommended': // pulgar arriba
+      return (
+        <svg {...base(size)} className={className}>
+          <path d="M7 10v11H3V10zM7 10l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 21H7" />
+        </svg>
+      );
+    case 'optional': // más
+      return (
+        <svg {...base(size)} className={className}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v8M8 12h8" />
         </svg>
       );
   }

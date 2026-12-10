@@ -55,13 +55,21 @@ const HOST_LABELS: [RegExp, string][] = [
   [/(^|\.)refactoring\.guru$/, 'Refactoring Guru'],
 ];
 
+/** Títulos fijos para enlaces cuya URL no da un nombre legible. */
+const KNOWN_TITLES: [RegExp, string][] = [[/chromewebstore\.google\.com\/detail\/salesforce-inspector/, 'Salesforce Inspector']];
+
 /** Etiqueta legible para un enlace: fuente (Trailhead, GitHub…) y un título derivado de la URL. */
 export function describeLink(href: string): { source: string; title: string } {
   try {
     const url = new URL(href);
     const source = HOST_LABELS.find(([re]) => re.test(url.hostname))?.[1] ?? url.hostname.replace(/^www\./, '');
+    const known = KNOWN_TITLES.find(([re]) => re.test(href))?.[1];
+    if (known) return { source, title: known };
     const segments = url.pathname.split('/').filter(Boolean);
-    const last = segments.at(-1)?.replace(/\.html?$/, '') ?? '';
+    // En la Chrome Web Store el último segmento es un id: el nombre va justo después de /detail/.
+    const detail = segments.indexOf('detail');
+    const slug = detail >= 0 && segments[detail + 1] ? segments[detail + 1] : segments.at(-1);
+    const last = slug?.replace(/\.html?$/, '') ?? '';
     const title = last
       ? decodeURIComponent(last).replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
       : url.hostname;

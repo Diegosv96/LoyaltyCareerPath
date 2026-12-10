@@ -425,6 +425,46 @@ button {
   border-style: dashed;
 }
 
+/* Pestaña de prioridad sobre el borde superior de la caja */
+.priority {
+  position: absolute;
+  top: -11px;
+  right: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px 2px 7px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.priority--basic {
+  background: #5a6b85;
+}
+.priority--required {
+  background: #c23934;
+}
+.priority--recommended {
+  background: #2e844a;
+}
+.priority--optional {
+  background: #fff;
+  color: #5c5c5c;
+  border: 1.5px dashed #8a8a8a;
+}
+
+.topic--locked .priority {
+  opacity: 0.75;
+}
+
 .topic__header {
   display: flex;
   align-items: center;

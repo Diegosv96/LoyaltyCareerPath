@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useProgress } from '../hooks/useProgress.tsx';
-import { describeLink, STATE_LABEL, TYPE_LABEL } from '../lib/roadmap.ts';
+import { describeLink, PRIORITY_LABEL, STATE_LABEL, TYPE_LABEL } from '../lib/roadmap.ts';
 import type { Subtask, Topic } from '../types.ts';
-import { ChevronIcon, ExternalIcon, StateIcon, TypeIcon } from './Icons.tsx';
+import { ChevronIcon, ExternalIcon, PriorityIcon, StateIcon, TypeIcon } from './Icons.tsx';
 
 interface TopicCardProps {
   topic: Topic;
@@ -45,6 +45,10 @@ export function TopicCard({ topic, step, isOpen, onToggle, onCompleted, onReques
       data-node={`topic-${topic.id}`}
       className={`topic topic--${state}${topic.priority === 'optional' ? ' topic--optional' : ''}${isOpen ? ' topic--open' : ''}`}
     >
+      <span className={`priority priority--${topic.priority}`}>
+        <PriorityIcon priority={topic.priority} />
+        {PRIORITY_LABEL[topic.priority]}
+      </span>
       <button
         type="button"
         className="topic__header"
