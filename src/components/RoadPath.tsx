@@ -13,13 +13,39 @@ interface Segment {
   d: string;
 }
 
-const ARROW_LENGTH = 13;
+/** Longitud de la punta de flecha en px (markerWidth × strokeWidth). */
+const STROKE = 2.5;
+const ARROW = 4 * STROKE;
+const CORNER = 28;
+/** Altura, desde el borde superior de la caja, a la que sale la línea (centro de la cabecera). */
+const EXIT_Y = 30;
 
 /**
- * Camino sinuoso con flechas que une los nodos en orden (temas, hito y meta).
- * Mide la posición real de cada [data-node] dentro del contenedor y dibuja curvas en S
- * del borde inferior de un nodo al superior del siguiente.
+ * Tramo de A a B:
+ * - si el centro de B cae fuera de A en horizontal, sale del lateral de A (a la altura de su cabecera),
+ *   avanza en horizontal, gira con una esquina redondeada y baja hasta el borde superior de B;
+ * - si no, baja en vertical desde el borde inferior de A.
+ * Así la línea nunca atraviesa otra caja.
  */
+function segmentPath(a: DOMRect, b: DOMRect, base: DOMRect): string {
+  const bx = b.left + b.width / 2 - base.left;
+  const by = b.top - base.top - ARROW;
+  const left = a.left - base.left;
+  const right = a.right - base.left;
+
+  if (bx > right || bx < left) {
+    const dir = bx > right ? 1 : -1;
+    const ax = dir > 0 ? right : left;
+    const ay = a.top - base.top + Math.min(EXIT_Y, a.height / 2);
+    const r = Math.max(0, Math.min(CORNER, Math.abs(bx - ax), (by - ay) / 2));
+    return `M ${ax} ${ay} L ${bx - dir * r} ${ay} Q ${bx} ${ay} ${bx} ${ay + r} L ${bx} ${by}`;
+  }
+
+  const x = Math.min(Math.max(bx, left + 16), right - 16);
+  return `M ${x} ${a.bottom - base.top} L ${bx} ${by}`;
+}
+
+/** Camino con flechas que une los nodos en orden (temas, hito y meta), medido sobre el DOM real. */
 export function RoadPath({ nodes, containerRef }: { nodes: RoadNode[]; containerRef: RefObject<HTMLElement | null> }) {
   const [geo, setGeo] = useState<{ w: number; h: number; segments: Segment[] }>({ w: 0, h: 0, segments: [] });
   const keysJoined = nodes.map((n) => n.key).join('|');
@@ -29,6 +55,7 @@ export function RoadPath({ nodes, containerRef }: { nodes: RoadNode[]; container
     const root = containerRef.current;
     if (!root) return;
     const elements = keys.map((k) => root.querySelector<HTMLElement>(`[data-node="${k}"]`));
+    let frame = 0;
 
     const measure = () => {
       const base = root.getBoundingClientRect();
@@ -36,22 +63,26 @@ export function RoadPath({ nodes, containerRef }: { nodes: RoadNode[]; container
       for (let i = 1; i < elements.length; i++) {
         const a = elements[i - 1]?.getBoundingClientRect();
         const b = elements[i]?.getBoundingClientRect();
-        if (!a || !b) continue;
-        const x1 = a.left + a.width / 2 - base.left;
-        const y1 = a.bottom - base.top;
-        const x2 = b.left + b.width / 2 - base.left;
-        const y2 = b.top - base.top - ARROW_LENGTH;
-        const dy = Math.max(18, (y2 - y1) * 0.65);
-        segments.push({ key: keys[i]!, d: `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}` });
+        if (a && b) segments.push({ key: keys[i]!, d: segmentPath(a, b, base) });
       }
-      setGeo({ w: base.width, h: base.height, segments });
+      setGeo({ w: root.clientWidth, h: root.clientHeight, segments });
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
     };
 
     measure();
-    const ro = new ResizeObserver(measure);
+    const ro = new ResizeObserver(schedule);
     ro.observe(root);
     elements.forEach((el) => el && ro.observe(el));
-    return () => ro.disconnect();
+    window.addEventListener('resize', schedule);
+    void document.fonts?.ready.then(schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+      window.removeEventListener('resize', schedule);
+    };
   }, [keys, containerRef]);
 
   const colors = [...new Set(nodes.map((n) => n.color))];
@@ -67,8 +98,8 @@ export function RoadPath({ nodes, containerRef }: { nodes: RoadNode[]; container
             viewBox="0 0 10 10"
             refX="0"
             refY="5"
-            markerWidth="3.2"
-            markerHeight="3.2"
+            markerWidth="4"
+            markerHeight="4"
             orient="auto"
           >
             <path d="M0 0 L10 5 L0 10 z" fill={c} />
@@ -85,6 +116,7 @@ export function RoadPath({ nodes, containerRef }: { nodes: RoadNode[]; container
             d={s.d}
             className={walked ? 'road__segment road__segment--done' : 'road__segment'}
             stroke={entry.node.color}
+            strokeWidth={STROKE}
             markerEnd={`url(#road-arrow-${colors.indexOf(entry.node.color)})`}
           />
         );

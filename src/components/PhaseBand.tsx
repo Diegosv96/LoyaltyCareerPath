@@ -17,6 +17,8 @@ interface PhaseBandProps {
 
 /** Una fase es una franja de fondo de su color; sus temas se reparten en carriles para formar un camino sinuoso. */
 export function PhaseBand({ phase, index, label, openId, onToggle, onCompleted, onRequestAdvance }: PhaseBandProps) {
+  // El título va en el lado contrario a la primera caja, para que el camino que llega a ella no lo cruce.
+  const firstLane = (topicIndex.get(phase.topics[0]?.id ?? -1) ?? 0) % 2;
   return (
     <section
       id={`fase-${phase.id}`}
@@ -28,7 +30,7 @@ export function PhaseBand({ phase, index, label, openId, onToggle, onCompleted, 
         <PhaseIcon phaseId={phase.id} index={index} size={220} />
       </div>
       <div className="band__inner">
-        <header className="band__header">
+        <header className={`band__header${firstLane === 0 ? ' band__header--right' : ''}`}>
           <span className="band__icon">
             <PhaseIcon phaseId={phase.id} index={index} size={26} />
           </span>

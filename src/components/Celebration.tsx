@@ -56,7 +56,7 @@ export function Celebration({ kind, onClose, onGoToExtras }: CelebrationProps) {
           <p className="modal__text">
             {kind === 'all'
               ? 'Has completado el path entero, extras incluidos. Puntos, niveles, promociones, APIs y Apex: nada se te resiste. 🏆'
-              : 'Has completado el path principal de Loyalty Management. Ya puedes subir de nivel con los extras de desarrollo. 🚀'}
+              : 'Has completado el path principal de Loyalty Management.'}
           </p>
           <div className="modal__actions">
             {kind === 'core' ? (

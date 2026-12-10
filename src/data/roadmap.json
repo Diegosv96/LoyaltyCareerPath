@@ -368,30 +368,22 @@
       "topics": [
         {
           "id": 24,
-          "title": "Loyalty management and CDP integration",
-          "description": "",
+          "title": "Loyalty Management y Data Cloud",
+          "description": "Integración de Loyalty con Data Cloud: segmentos de miembros, promociones dirigidas y procesamiento de transaction journals.",
           "priority": "required",
           "type": "module",
           "links": [
             "https://trailhead.salesforce.com/content/learn/modules/loyalty-management-and-cdp-integration"
-          ],
-          "subtasks": [
-            {
-              "id": "24.1",
-              "step": 1,
-              "block": "",
-              "title": "Loyalty Management y Data Cloud",
-              "description": "Integración de Loyalty con Data Cloud: segmentos de miembros, promociones dirigidas y procesamiento de transaction journals.",
-              "links": []
-            },
-            {
-              "id": "24.2",
-              "step": 2,
-              "block": "",
-              "title": "Data Processing Engine",
-              "description": "Creación de DPEs, configuración de nodos, fuentes de datos, joins, filtros, agregaciones, escritura de resultados, ejecución y monitorización",
-              "links": []
-            }
+          ]
+        },
+        {
+          "id": 25,
+          "title": "Data Processing Engine",
+          "description": "Creación de DPEs, configuración de nodos, fuentes de datos, joins, filtros, agregaciones, escritura de resultados, ejecución y monitorización",
+          "priority": "required",
+          "type": "module",
+          "links": [
+            "https://trailhead.salesforce.com/content/learn/projects/transform-loyalty-data-with-dpe"
           ]
         }
       ]

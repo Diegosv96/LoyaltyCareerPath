@@ -161,7 +161,6 @@ export default function App() {
               {coreFinished ? '¡Path principal completado!' : 'Meta del path principal'}
             </h2>
             <p className="milestone__percent">100%</p>
-            <p className="milestone__text">A partir de aquí, extras opcionales hasta el 150%</p>
           </div>
         </section>
 
