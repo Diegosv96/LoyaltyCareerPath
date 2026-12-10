@@ -4,13 +4,12 @@ import {
   advanceTo,
   canToggleSubtask,
   completeTopic,
-  currentIndex,
   loadProgress,
   overallPercent,
   sanitizeProgress,
   saveProgress,
   STORAGE_KEY,
-  topicState,
+  topicStates,
   uncompleteTopic,
   withSubtaskToggled,
 } from './progress.ts';
@@ -81,17 +80,34 @@ describe('loadProgress / saveProgress', () => {
 
 describe('completar y desbloquear', () => {
   it('el primer tema pendiente es el actual y el resto están bloqueados', () => {
-    const p = { '1': 'done' } as const;
-    const cur = currentIndex(ordered, p);
-    expect(cur).toBe(1);
-    expect(topicState(0, cur, true)).toBe('done');
-    expect(topicState(1, cur, false)).toBe('current');
-    expect(topicState(2, cur, false)).toBe('locked');
+    expect(topicStates(ordered, { '1': 'done' })).toEqual(['done', 'current', 'locked', 'locked']);
   });
 
-  it('currentIndex es ordered.length con todo completado', () => {
+  it('con todo completado no queda nada pendiente', () => {
     const all = ordered.reduce((p, t) => completeTopic(p, t), {});
-    expect(currentIndex(ordered, all)).toBe(ordered.length);
+    expect(topicStates(ordered, all).every((s) => s === 'done')).toBe(true);
+  });
+
+  describe('temas recomendados', () => {
+    const rec = topic(5, { priority: 'recommended' });
+    const path = [topic(1), rec, topic(2), topic(3)];
+
+    it('al completar el anterior se desbloquean dos: el recomendado y el siguiente', () => {
+      expect(topicStates(path, {})).toEqual(['current', 'locked', 'locked', 'locked']);
+      expect(topicStates(path, { '1': 'done' })).toEqual(['done', 'current', 'current', 'locked']);
+    });
+
+    it('no bloquean: se puede seguir avanzando sin completarlos y siguen disponibles', () => {
+      expect(topicStates(path, { '1': 'done', '2': 'done' })).toEqual(['done', 'current', 'done', 'current']);
+    });
+
+    it('al completarlos no desbloquean nada más', () => {
+      expect(topicStates(path, { '1': 'done', '5': 'done' })).toEqual(['done', 'done', 'current', 'locked']);
+    });
+
+    it('avanzar hasta aquí también completa los recomendados anteriores', () => {
+      expect(advanceTo({}, path, 3)).toEqual({ '1': 'done', '5': 'done', '2': 'done' });
+    });
   });
 
   it('completar un tema marca también sus subtareas', () => {
@@ -105,7 +121,7 @@ describe('completar y desbloquear', () => {
   it('avanzar hasta un punto completa todo lo anterior y deja ese tema como actual', () => {
     const p = advanceTo({}, ordered, 3);
     expect(p).toEqual({ '1': 'done', '2': 'done', '23': 'done', '23.1': 'done', '23.2': 'done' });
-    expect(currentIndex(ordered, p)).toBe(3);
+    expect(topicStates(ordered, p)[3]).toBe('current');
   });
 });
 
@@ -136,6 +152,13 @@ describe('withSubtaskToggled', () => {
 });
 
 describe('overallPercent', () => {
+  it('no llega al 100% mientras falte algún tema principal, aunque haya extras hechos', () => {
+    const core = [topic(1), topic(2)];
+    const extra = [topic(5, { priority: 'recommended' })];
+    expect(overallPercent(core, extra, { '1': 'done', '5': 'done' })).toBe(99);
+    expect(overallPercent(core, extra, { '1': 'done', '2': 'done', '5': 'done' })).toBe(150);
+  });
+
   const core = [topic(1), topic(2)];
   const extra = [topic(3), lab];
 

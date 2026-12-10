@@ -15,13 +15,28 @@ export const progressIds: ReadonlySet<string> = new Set(
   orderedTopics.flatMap((t) => [String(t.id), ...(t.subtasks ?? []).map((s) => s.id)]),
 );
 
-/** Una fase es "extra" si todos sus temas son opcionales: va después del fin del path principal. */
+/**
+ * Una fase es "extra" (va después del hito del 100%) si tiene algún tema Opcional y ninguno
+ * Básico ni Obligatorio: puede incluir temas Recomendados, que siguen siendo parte de los extras.
+ */
 export const isExtraPhase = (phase: Phase) =>
-  phase.topics.length > 0 && phase.topics.every((t) => t.priority === 'optional');
+  phase.topics.some((t) => t.priority === 'optional') &&
+  phase.topics.every((t) => t.priority === 'optional' || t.priority === 'recommended');
 
-/** Temas que cuentan para el 100% y temas extra (opcionales) que suman hasta el 150%. */
-export const coreTopics = orderedTopics.filter((t) => t.priority !== 'optional');
-export const extraTopics = orderedTopics.filter((t) => t.priority === 'optional');
+/** Ids de los temas que están en fases extra (se muestran con borde discontinuo). */
+export const extraTopicIds: ReadonlySet<number> = new Set(
+  roadmap.phases.filter(isExtraPhase).flatMap((p) => p.topics.map((t) => t.id)),
+);
+
+/**
+ * El 100% lo forman los temas Básico y Obligatorio de las fases principales: los que hay que hacer
+ * para llegar al hito. Todo lo demás (Recomendados y extras) suma hasta el 150%.
+ */
+export const coreTopics = orderedTopics.filter(
+  (t) => !extraTopicIds.has(t.id) && (t.priority === 'basic' || t.priority === 'required'),
+);
+const coreIds = new Set(coreTopics.map((t) => t.id));
+export const extraTopics = orderedTopics.filter((t) => !coreIds.has(t.id));
 
 /** Un color por fase, todos con contraste AA sobre texto blanco. */
 const PHASE_COLORS = ['#0176D3', '#7F3FD6', '#0B827C', '#B35500', '#C12F7A', '#3E5C76'];

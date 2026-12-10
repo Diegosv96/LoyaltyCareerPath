@@ -6,8 +6,8 @@ export type ProgressMap = Record<string, 'done'>;
 /**
  * Estado de un tema en el path secuencial:
  * - done: completado
- * - current: el primer tema pendiente (el único que se puede completar)
- * - locked: pendiente y por detrás del actual
+ * - current: desbloqueado y pendiente (todos los temas no recomendados anteriores están hechos)
+ * - locked: pendiente y por detrás de un tema no recomendado sin completar
  */
 export type TopicState = 'done' | 'current' | 'locked';
 
@@ -105,26 +105,41 @@ export function withSubtaskToggled(progress: ProgressMap, topic: Topic, subtaskI
   return next;
 }
 
-/** Índice del primer tema pendiente; ordered.length si está todo completado. */
-export function currentIndex(ordered: Topic[], progress: ProgressMap): number {
-  const i = ordered.findIndex((t) => !isDone(progress, t.id));
-  return i === -1 ? ordered.length : i;
-}
+/**
+ * Los temas "Recomendado" no bloquean: se desbloquean al completar el anterior, pero no hace falta
+ * completarlos para desbloquear los siguientes. El camino de puntos tampoco pasa por ellos.
+ */
+export const isBlocking = (topic: Topic) => topic.priority !== 'recommended';
 
-export function topicState(index: number, current: number, done: boolean): TopicState {
-  if (done) return 'done';
-  return index === current ? 'current' : 'locked';
+/**
+ * Estado de cada tema, en el mismo orden que `ordered`. Un tema está desbloqueado si todos los
+ * temas que bloquean por delante de él están completados; así, al completar el tema anterior a un
+ * recomendado se desbloquean dos: el recomendado y el siguiente.
+ */
+export function topicStates(ordered: Topic[], progress: ProgressMap): TopicState[] {
+  let blocked = false;
+  return ordered.map((topic) => {
+    const done = isDone(progress, topic.id);
+    const state: TopicState = done ? 'done' : blocked ? 'locked' : 'current';
+    if (!done && isBlocking(topic)) blocked = true;
+    return state;
+  });
 }
 
 export function countDone(topics: Topic[], progress: ProgressMap): { done: number; total: number } {
   return { done: topics.filter((t) => isDone(progress, t.id)).length, total: topics.length };
 }
 
-/** Porcentaje total de 0 a 150: la parte principal pesa 100 y los extras 50. Se redondea hacia abajo. */
+/**
+ * Porcentaje total de 0 a 150: la parte principal pesa 100 y los extras 50. Se redondea hacia abajo.
+ * Algunos extras (Recomendados) se pueden hacer antes de terminar la parte principal: mientras falte
+ * algún tema principal el total no pasa de 99, así el 100% siempre significa "path principal completado".
+ */
 export function overallPercent(core: Topic[], extra: Topic[], progress: ProgressMap): number {
   const c = countDone(core, progress);
   const e = countDone(extra, progress);
   const value =
     (c.total ? (c.done / c.total) * CORE_WEIGHT : CORE_WEIGHT) + (e.total ? (e.done / e.total) * EXTRA_WEIGHT : 0);
-  return Math.floor(value + 1e-9);
+  const percent = Math.floor(value + 1e-9);
+  return c.done < c.total ? Math.min(percent, CORE_WEIGHT - 1) : percent;
 }

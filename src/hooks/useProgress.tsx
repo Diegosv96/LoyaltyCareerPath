@@ -3,11 +3,10 @@ import {
   advanceTo,
   canToggleSubtask,
   completeTopic,
-  currentIndex,
   isDone,
   loadProgress,
   saveProgress,
-  topicState,
+  topicStates,
   uncompleteTopic,
   withSubtaskToggled,
   type ProgressMap,
@@ -41,12 +40,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   useEffect(() => saveProgress(storage, progress), [progress]);
 
   const value = useMemo<ProgressContextValue>(() => {
-    const current = currentIndex(orderedTopics, progress);
+    const states = topicStates(orderedTopics, progress);
     const indexOf = (id: number) => topicIndex.get(id) ?? 0;
     return {
       progress,
       isDone: (id) => isDone(progress, id),
-      stateOf: (id) => topicState(indexOf(id), current, isDone(progress, id)),
+      stateOf: (id) => states[indexOf(id)] ?? 'locked',
       pendingBefore: (id) => orderedTopics.slice(0, indexOf(id)).filter((t) => !isDone(progress, t.id)).length,
       complete: (topic) => setProgress((p) => completeTopic(p, topic)),
       uncomplete: (topic) => setProgress((p) => uncompleteTopic(p, topic)),

@@ -15,8 +15,8 @@ interface Segment {
 }
 
 /** Radio de cada punto y separación entre centros. */
-const DOT = 7.5;
-const SPACING = 30;
+const DOT = 5.5;
+const SPACING = 24;
 /** Margen alrededor de cada caja en el que no se dibujan puntos (deja sitio a la pestaña de prioridad). */
 const PAD = 12;
 

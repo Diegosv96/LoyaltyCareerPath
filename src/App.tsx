@@ -7,8 +7,8 @@ import { OverallProgress } from './components/OverallProgress.tsx';
 import { PhaseBand } from './components/PhaseBand.tsx';
 import { RoadPath, type RoadNode } from './components/RoadPath.tsx';
 import { useProgress } from './hooks/useProgress.tsx';
-import { CORE_WEIGHT, MAX_PERCENT, overallPercent } from './lib/progress.ts';
-import { coreTopics, extraTopics, isExtraPhase, orderedTopics, phaseColor, roadmap, topicIndex } from './lib/roadmap.ts';
+import { CORE_WEIGHT, isBlocking, MAX_PERCENT, overallPercent } from './lib/progress.ts';
+import { coreTopics, extraTopics, isExtraPhase, orderedTopics, phaseColor, roadmap } from './lib/roadmap.ts';
 import type { Topic } from './types.ts';
 
 const GOLD = '#DD7A01';
@@ -44,11 +44,14 @@ export default function App() {
 
   const toggle = useCallback((id: number) => setOpenId((prev) => (prev === id ? null : id)), []);
 
-  // Al completar un tema se abre el siguiente para seguir el camino.
-  const onCompleted = useCallback((topic: Topic) => {
-    const next = orderedTopics[(topicIndex.get(topic.id) ?? -1) + 1];
-    setOpenId(next ? next.id : null);
-  }, []);
+  // Al completar un tema se abre el siguiente paso del camino (el primer tema pendiente que no es Recomendado).
+  const onCompleted = useCallback(
+    (topic: Topic) => {
+      const next = orderedTopics.find((t) => t.id !== topic.id && isBlocking(t) && !isDone(t.id));
+      setOpenId(next ? next.id : null);
+    },
+    [isDone],
+  );
 
   const requestAdvance = (topic: Topic) => {
     const count = pendingBefore(topic.id);
@@ -94,15 +97,16 @@ export default function App() {
   };
 
   // Nodos del camino en orden: temas principales → hito → extras → meta final.
+  // Los temas Recomendados quedan fuera: el camino va directamente al siguiente.
   const topicNode = (t: Topic, phaseIndex: number): RoadNode => ({
     key: `topic-${t.id}`,
     color: phaseColor(phaseIndex),
     done: isDone(t.id),
   });
   const roadNodes: RoadNode[] = [
-    ...coreBands.flatMap((b) => b.phase.topics.map((t) => topicNode(t, b.i))),
+    ...coreBands.flatMap((b) => b.phase.topics.filter(isBlocking).map((t) => topicNode(t, b.i))),
     { key: 'milestone', color: GOLD, done: coreFinished },
-    ...extraBands.flatMap((b) => b.phase.topics.map((t) => topicNode(t, b.i))),
+    ...extraBands.flatMap((b) => b.phase.topics.filter(isBlocking).map((t) => topicNode(t, b.i))),
     { key: 'finish', color: GOLD, done: allFinished },
   ];
 

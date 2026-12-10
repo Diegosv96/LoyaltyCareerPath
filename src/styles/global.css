@@ -421,7 +421,8 @@ button {
   box-shadow: var(--shadow-lg);
 }
 
-.topic--optional {
+/* Temas de la parte extra (después del 100%), sean Opcionales o Recomendados */
+.topic--extra {
   border-style: dashed;
 }
 
