@@ -1,20 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { anchors, outside, SIDE, trailDots } from './trail.ts';
+import { anchors, outside, trailDots } from './trail.ts';
 
 describe('anchors', () => {
-  const width = 1000;
-
-  it('pasa por el lado interior de cada caja, no por su centro', () => {
-    const left = { left: 40, top: 0, right: 460, bottom: 60 };
-    const right = { left: 540, top: 120, right: 960, bottom: 180 };
-    const [a, b] = anchors([left, right], width);
-    expect(a).toEqual({ x: 460 - 420 * SIDE, y: 30 });
-    expect(b).toEqual({ x: 540 + 420 * SIDE, y: 150 });
-  });
-
-  it('usa el centro en nodos centrados (hito, meta, móvil)', () => {
-    const [m] = anchors([{ left: 400, top: 0, right: 600, bottom: 100 }], width);
-    expect(m).toEqual({ x: 500, y: 50 });
+  it('pasa por el centro de cada caja', () => {
+    const [a, b] = anchors([
+      { left: 40, top: 0, right: 460, bottom: 60 },
+      { left: 540, top: 120, right: 960, bottom: 180 },
+    ]);
+    expect(a).toEqual({ x: 250, y: 30 });
+    expect(b).toEqual({ x: 750, y: 150 });
   });
 });
 

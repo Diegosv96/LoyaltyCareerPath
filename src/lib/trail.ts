@@ -1,6 +1,6 @@
 /**
- * Geometría del camino de puntos: una única curva suave que baja por el centro de la página
- * y pasa por detrás de cada caja por su lado interior (el más cercano al centro).
+ * Geometría del camino de puntos: una única curva suave que une el centro de cada caja
+ * con el de la siguiente (sale por el centro inferior y entra por el centro superior).
  * Lógica pura, sin DOM, para poder testearla.
  */
 
@@ -16,21 +16,9 @@ export interface Rect {
   bottom: number;
 }
 
-/** Distancia desde el borde interior de la caja a la que pasa el camino, en fracción de su ancho. */
-export const SIDE = 0.34;
-/** Si el centro de la caja está a menos de esta fracción del ancho del contenedor, se considera centrada. */
-const CENTERED = 0.08;
-
-/** Punto por el que pasa el camino en cada nodo: a la altura de su centro y por su lado interior. */
-export function anchors(rects: Rect[], width: number): Point[] {
-  const center = width / 2;
-  return rects.map((r) => {
-    const w = r.right - r.left;
-    const mid = r.left + w / 2;
-    const y = (r.top + r.bottom) / 2;
-    if (Math.abs(mid - center) < width * CENTERED) return { x: mid, y };
-    return { x: mid < center ? r.right - w * SIDE : r.left + w * SIDE, y };
-  });
+/** Punto por el que pasa el camino en cada nodo: el centro de la caja. */
+export function anchors(rects: Rect[]): Point[] {
+  return rects.map((r) => ({ x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }));
 }
 
 function bezier(p0: Point, p1: Point, p2: Point, p3: Point, t: number): Point {
@@ -47,8 +35,8 @@ const WAVE = 0.62;
 
 /**
  * Puntos a distancia constante sobre una onda que pasa por todos los anclajes.
- * Cada anclaje es una cresta de la onda (tangente vertical), así el camino corre vertical
- * por detrás de cada caja y serpentea en el hueco entre cajas.
+ * Cada anclaje es una cresta de la onda (tangente vertical), así el camino sale y entra
+ * en vertical por el centro de cada caja y serpentea en el hueco entre cajas.
  * Devuelve un array por tramo: el tramo i va del anclaje i al i+1.
  * La distancia se arrastra entre tramos, así la separación es uniforme en todo el camino.
  */

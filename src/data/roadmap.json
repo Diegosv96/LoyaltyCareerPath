@@ -491,7 +491,7 @@
         {
           "id": 35,
           "title": "Patrones de diseño en programación y librería fflib para salesforce",
-          "description": "Documentación de los principales patrones de diseño en programación y repositorio que implementan los módulos anteriores en apex",
+          "description": "Documentación de los principales patrones de diseño en programación y repositorio que implementa los módulos anteriores en apex",
           "priority": "optional",
           "type": "docs",
           "links": [

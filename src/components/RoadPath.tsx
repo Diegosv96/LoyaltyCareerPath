@@ -15,15 +15,15 @@ interface Segment {
 }
 
 /** Radio de cada punto y separación entre centros. */
-const DOT = 5.5;
-const SPACING = 24;
+const DOT = 7.5;
+const SPACING = 30;
 /** Margen alrededor de cada caja en el que no se dibujan puntos (deja sitio a la pestaña de prioridad). */
 const PAD = 12;
 
 /**
  * Camino de puntos que une los nodos en orden (temas, hito y meta), medido sobre el DOM real.
- * Es una única curva sinuosa por el centro de la página que pasa por detrás de cada caja,
- * por su lado interior; los puntos que caen bajo una caja no se dibujan.
+ * Es una única curva sinuosa que une el centro de cada caja con el de la siguiente;
+ * los puntos que caen bajo una caja no se dibujan.
  * Se mide sobre el elemento padre del propio SVG: la ref del padre aún no está asignada
  * cuando se ejecuta el useLayoutEffect del hijo.
  */
@@ -51,7 +51,7 @@ export function RoadPath({ nodes }: { nodes: RoadNode[] }) {
         });
       });
       const rects = found.map((f) => f.rect);
-      const perSegment = trailDots(anchors(rects, root.clientWidth), SPACING);
+      const perSegment = trailDots(anchors(rects), SPACING);
       const segments = perSegment.map((dots, i) => ({
         key: found[i + 1]!.key,
         dots: dots.filter((p) => outside(p, rects, PAD)),

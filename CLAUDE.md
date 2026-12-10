@@ -72,7 +72,7 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
 - **Fases como franjas de fondo**: cada fase es una franja a lo ancho de la página con su color (`phaseColor`), un icono temático (`PhaseIcon`) y una marca de agua. **Las fases no son cajas.**
 - **Camino sinuoso con flechas**:
   - las cajas se reparten en 4 carriles (`path__item--lane-N`);
-  - `RoadPath` dibuja en un SVG un **camino de puntos** (círculos a distancia constante, sin flechas): una única onda suave que baja serpenteando por el centro de la página y pasa por detrás de cada caja por su lado interior (a un tercio de su ancho, no por el centro); cada caja es una cresta de la onda. Los puntos que caen bajo una caja no se dibujan. Orden: temas principales → hito → extras → meta. La geometría es pura y está en `src/lib/trail.ts` (con tests);
+  - `RoadPath` dibuja en un SVG un **camino de puntos** (círculos a distancia constante, sin flechas): una única onda suave que une el centro de cada caja con el de la siguiente: sale por el centro inferior y entra por el centro superior. Los puntos que caen bajo una caja no se dibujan. Orden: temas principales → hito → extras → meta. La geometría es pura y está en `src/lib/trail.ts` (con tests);
   - los nodos se marcan con `data-node` y se miden con `ResizeObserver`;
   - en el tramo ya recorrido los puntos van rellenos del color de la fase y en el pendiente, blancos con borde de color;
   - en móvil todo va en una columna.
