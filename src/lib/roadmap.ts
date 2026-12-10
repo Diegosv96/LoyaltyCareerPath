@@ -69,6 +69,7 @@ const KNOWN_TITLES: [RegExp, string][] = [
   [/chromewebstore\.google\.com\/detail\/salesforce-inspector/, 'Salesforce Inspector'],
   [/trailhead\.salesforce\.com\/.*\/modules\/starting_force_com\b/, 'Starting Salesforce'],
   [/medium\.com\/.*understanding-salesforce-oauth-2-0-flows/, 'Understanding Salesforce Oauth 2.0'],
+  [/help\.salesforce\.com\/.*remoteaccess_oauth_flows/, 'OAuth Authorization Flows'],
 ];
 
 /** Etiqueta legible para un enlace: fuente (Trailhead, GitHub…) y un título derivado de la URL. */

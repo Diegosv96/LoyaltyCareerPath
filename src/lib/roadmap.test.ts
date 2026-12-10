@@ -28,6 +28,12 @@ describe('describeLink', () => {
     ).toBe('Understanding Salesforce Oauth 2.0');
   });
 
+  it('muestra "OAuth Authorization Flows" para el artículo de la ayuda de Salesforce', () => {
+    expect(
+      describeLink('https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_flows.htm&type=5').title,
+    ).toBe('OAuth Authorization Flows');
+  });
+
   it('deriva el título del último segmento en Trailhead', () => {
     expect(describeLink('https://trailhead.salesforce.com/content/learn/modules/data_modeling')).toEqual({
       source: 'Trailhead',

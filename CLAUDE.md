@@ -90,7 +90,7 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
   - al completar un tema se abre el siguiente paso del camino, que es el primer tema pendiente que no es Recomendado.
 - **Caja desplegable** (acordeón, una abierta a la vez): el detalle se abre en la propia caja, sin panel lateral.
 - **Prioridad visible**: cada caja lleva una pestaña en el borde superior (`.priority` + `PriorityIcon`) con icono y color: Básico (gris azulado, bloques), Obligatorio (amarillo, estrella), Recomendado (verde, pulgar), Opcional (blanca discontinua, +).
-- **Títulos de enlaces**: `describeLink` (`src/lib/roadmap.ts`) deriva el título del enlace; para URLs sin slug legible o con un nombre poco claro se usa `KNOWN_TITLES` (p. ej. la extensión de Chrome → "Salesforce Inspector", `starting_force_com` → "Starting Salesforce", el artículo de Medium sobre OAuth → "Understanding Salesforce Oauth 2.0").
+- **Títulos de enlaces**: `describeLink` (`src/lib/roadmap.ts`) deriva el título del enlace; para URLs sin slug legible o con un nombre poco claro se usa `KNOWN_TITLES` (p. ej. la extensión de Chrome → "Salesforce Inspector", `starting_force_com` → "Starting Salesforce", el artículo de Medium sobre OAuth → "Understanding Salesforce Oauth 2.0", la ayuda de Salesforce `remoteaccess_oauth_flows` → "OAuth Authorization Flows").
 - **Acciones**:
   - **Completar**: solo en temas `current` sin pasos. Abre el siguiente paso del camino.
   - **Avanzar hasta aquí**: en temas `locked`, tras confirmar en un diálogo modal. Completa todos los temas anteriores, Recomendados incluidos.
