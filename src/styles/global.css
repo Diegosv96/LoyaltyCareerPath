@@ -376,14 +376,14 @@ button {
 }
 
 /*
- * Carriles: los temas alternan izquierda (0, 2) y derecha (1, 3) con una pequeña variación,
- * para que el camino serpentee. Cada tramo va del centro inferior de una caja al centro
- * superior de la siguiente por el hueco entre ambas.
+ * Carriles: los temas alternan izquierda (0, 2) y derecha (1, 3) con una pequeña variación.
+ * El camino de puntos (RoadPath) baja serpenteando por el centro y pasa por detrás de cada
+ * caja por su lado interior; el hueco vertical deja ver el tramo entre cajas.
  */
 .path {
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 104px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -400,10 +400,10 @@ button {
   margin-left: 54%;
 }
 .path__item--lane-2 {
-  margin-left: 12%;
+  margin-left: 8%;
 }
 .path__item--lane-3 {
-  margin-left: 46%;
+  margin-left: 50%;
 }
 
 /* ---------- Caja de tema ---------- */
@@ -962,7 +962,7 @@ button {
   }
 
   .path {
-    gap: 40px;
+    gap: 64px;
   }
 
   .band__header,

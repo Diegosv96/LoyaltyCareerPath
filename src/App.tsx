@@ -156,7 +156,7 @@ export default function App() {
               <FlagIcon size={30} />
             </span>
             <h2 id="milestone-title" className="milestone__title">
-              {coreFinished ? '¡Path principal completado!' : 'Meta del path principal'}
+              {coreFinished ? '¡Loyalty Pro!' : 'Loyalty Pro'}
             </h2>
             <p className="milestone__percent">100%</p>
           </div>
@@ -168,7 +168,7 @@ export default function App() {
           <div className="finish__inner" data-node="finish">
             <TrophyIllustration className="finish__trophy" dimmed={!allFinished} />
             <h2 id="finish-title" className="finish__title">
-              {allFinished ? '¡Loyalty Master!' : 'Meta final'}
+              {allFinished ? '¡Loyalty Master!' : 'Loyalty Master'}
             </h2>
             <p className="finish__percent">150%</p>
           </div>

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { anchors, outside, trailDots, type Point, type Rect } from '../lib/trail.ts';
 
 export interface RoadNode {
   /** Valor del atributo data-node del elemento */
@@ -8,82 +9,21 @@ export interface RoadNode {
   done: boolean;
 }
 
-interface Point {
-  x: number;
-  y: number;
-}
-
 interface Segment {
   key: string;
   dots: Point[];
 }
 
-interface Box {
-  left: number;
-  top: number;
-  width: number;
-  bottom: number;
-}
-
-/** Radio de cada punto, separación entre centros y margen libre junto a las cajas. */
+/** Radio de cada punto y separación entre centros. */
 const DOT = 5.5;
-const SPACING = 26;
-const MARGIN = 12;
-
-/** Punto de una curva cúbica de Bézier en t ∈ [0, 1]. */
-function bezier(p0: Point, p1: Point, p2: Point, p3: Point, t: number): Point {
-  const u = 1 - t;
-  const a = u * u * u;
-  const b = 3 * u * u * t;
-  const c = 3 * u * t * t;
-  const d = t * t * t;
-  return { x: a * p0.x + b * p1.x + c * p2.x + d * p3.x, y: a * p0.y + b * p1.y + c * p2.y + d * p3.y };
-}
-
-/**
- * Puntos repartidos a distancia constante sobre una curva en S que va del centro inferior de A
- * al centro superior de B. Los puntos de control son verticales: el camino sale y entra recto.
- */
-export function segmentDots(a: Box, b: Box, base: Pick<Box, 'left' | 'top'>): Point[] {
-  const p0 = { x: a.left + a.width / 2 - base.left, y: a.bottom - base.top };
-  const p3 = { x: b.left + b.width / 2 - base.left, y: b.top - base.top };
-  const dy = Math.max(16, (p3.y - p0.y) * 0.75);
-  const p1 = { x: p0.x, y: p0.y + dy };
-  const p2 = { x: p3.x, y: p3.y - dy };
-
-  // Muestreo denso para conocer la longitud acumulada a lo largo de la curva.
-  const STEPS = 200;
-  const samples: Point[] = [p0];
-  const lengths: number[] = [0];
-  for (let i = 1; i <= STEPS; i++) {
-    const p = bezier(p0, p1, p2, p3, i / STEPS);
-    const prev = samples[i - 1]!;
-    lengths.push(lengths[i - 1]! + Math.hypot(p.x - prev.x, p.y - prev.y));
-    samples.push(p);
-  }
-  const total = lengths[STEPS]!;
-  const usable = total - 2 * MARGIN;
-  if (usable <= 0) return [];
-
-  // Ajusta la separación para que el primer y el último punto queden a MARGIN de cada caja.
-  const count = Math.max(2, Math.round(usable / SPACING) + 1);
-  const gap = usable / (count - 1);
-  const dots: Point[] = [];
-  let j = 0;
-  for (let k = 0; k < count; k++) {
-    const target = MARGIN + k * gap;
-    while (j < STEPS - 1 && lengths[j + 1]! < target) j++;
-    const span = lengths[j + 1]! - lengths[j]! || 1;
-    const t = Math.min(1, Math.max(0, (target - lengths[j]!) / span));
-    const s0 = samples[j]!;
-    const s1 = samples[j + 1]!;
-    dots.push({ x: s0.x + (s1.x - s0.x) * t, y: s0.y + (s1.y - s0.y) * t });
-  }
-  return dots;
-}
+const SPACING = 24;
+/** Margen alrededor de cada caja en el que no se dibujan puntos (deja sitio a la pestaña de prioridad). */
+const PAD = 12;
 
 /**
  * Camino de puntos que une los nodos en orden (temas, hito y meta), medido sobre el DOM real.
+ * Es una única curva sinuosa por el centro de la página que pasa por detrás de cada caja,
+ * por su lado interior; los puntos que caen bajo una caja no se dibujan.
  * Se mide sobre el elemento padre del propio SVG: la ref del padre aún no está asignada
  * cuando se ejecuta el useLayoutEffect del hijo.
  */
@@ -101,12 +41,21 @@ export function RoadPath({ nodes }: { nodes: RoadNode[] }) {
 
     const measure = () => {
       const base = root.getBoundingClientRect();
-      const segments: Segment[] = [];
-      for (let i = 1; i < elements.length; i++) {
-        const a = elements[i - 1]?.getBoundingClientRect();
-        const b = elements[i]?.getBoundingClientRect();
-        if (a && b) segments.push({ key: keys[i]!, dots: segmentDots(a, b, base) });
-      }
+      const found: { key: string; rect: Rect }[] = [];
+      elements.forEach((el, i) => {
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        found.push({
+          key: keys[i]!,
+          rect: { left: r.left - base.left, top: r.top - base.top, right: r.right - base.left, bottom: r.bottom - base.top },
+        });
+      });
+      const rects = found.map((f) => f.rect);
+      const perSegment = trailDots(anchors(rects, root.clientWidth), SPACING);
+      const segments = perSegment.map((dots, i) => ({
+        key: found[i + 1]!.key,
+        dots: dots.filter((p) => outside(p, rects, PAD)),
+      }));
       setGeo({ w: root.clientWidth, h: root.clientHeight, segments });
     };
     const schedule = () => {
