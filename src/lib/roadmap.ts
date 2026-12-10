@@ -56,7 +56,10 @@ const HOST_LABELS: [RegExp, string][] = [
 ];
 
 /** Títulos fijos para enlaces cuya URL no da un nombre legible. */
-const KNOWN_TITLES: [RegExp, string][] = [[/chromewebstore\.google\.com\/detail\/salesforce-inspector/, 'Salesforce Inspector']];
+const KNOWN_TITLES: [RegExp, string][] = [
+  [/chromewebstore\.google\.com\/detail\/salesforce-inspector/, 'Salesforce Inspector'],
+  [/trailhead\.salesforce\.com\/.*\/modules\/starting_force_com\b/, 'Starting Salesforce'],
+];
 
 /** Etiqueta legible para un enlace: fuente (Trailhead, GitHub…) y un título derivado de la URL. */
 export function describeLink(href: string): { source: string; title: string } {

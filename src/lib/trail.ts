@@ -17,7 +17,7 @@ export interface Rect {
 }
 
 /** Distancia desde el borde interior de la caja a la que pasa el camino, en fracción de su ancho. */
-export const SIDE = 0.2;
+export const SIDE = 0.34;
 /** Si el centro de la caja está a menos de esta fracción del ancho del contenedor, se considera centrada. */
 const CENTERED = 0.08;
 
@@ -43,7 +43,7 @@ function bezier(p0: Point, p1: Point, p2: Point, p3: Point, t: number): Point {
 }
 
 /** Longitud de los puntos de control, en fracción de la distancia vertical entre anclajes. */
-const WAVE = 0.5;
+const WAVE = 0.62;
 
 /**
  * Puntos a distancia constante sobre una onda que pasa por todos los anclajes.

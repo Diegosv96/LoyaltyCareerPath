@@ -72,7 +72,7 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
 - **Fases como franjas de fondo**: cada fase es una franja a lo ancho de la página con su color (`phaseColor`), un icono temático (`PhaseIcon`) y una marca de agua. **Las fases no son cajas.**
 - **Camino sinuoso con flechas**:
   - las cajas se reparten en 4 carriles (`path__item--lane-N`);
-  - `RoadPath` dibuja en un SVG un **camino de puntos** (círculos a distancia constante, sin flechas): una única onda suave que baja serpenteando por el centro de la página y pasa por detrás de cada caja por su lado interior (a un 20% de su ancho, no por el centro); cada caja es una cresta de la onda. Los puntos que caen bajo una caja no se dibujan. Orden: temas principales → hito → extras → meta. La geometría es pura y está en `src/lib/trail.ts` (con tests);
+  - `RoadPath` dibuja en un SVG un **camino de puntos** (círculos a distancia constante, sin flechas): una única onda suave que baja serpenteando por el centro de la página y pasa por detrás de cada caja por su lado interior (a un tercio de su ancho, no por el centro); cada caja es una cresta de la onda. Los puntos que caen bajo una caja no se dibujan. Orden: temas principales → hito → extras → meta. La geometría es pura y está en `src/lib/trail.ts` (con tests);
   - los nodos se marcan con `data-node` y se miden con `ResizeObserver`;
   - en el tramo ya recorrido los puntos van rellenos del color de la fase y en el pendiente, blancos con borde de color;
   - en móvil todo va en una columna.
@@ -82,7 +82,7 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
   - `locked`: el resto de pendientes.
 - **Caja desplegable** (acordeón, una abierta a la vez): el detalle se abre en la propia caja, sin panel lateral.
 - **Prioridad visible**: cada caja lleva una pestaña en el borde superior (`.priority` + `PriorityIcon`) con icono y color: Básico (gris azulado, bloques), Obligatorio (amarillo, estrella), Recomendado (verde, pulgar), Opcional (blanca discontinua, +).
-- **Títulos de enlaces**: `describeLink` (`src/lib/roadmap.ts`) deriva el título del enlace; para URLs sin slug legible se usa `KNOWN_TITLES` (p. ej. la extensión de Chrome → "Salesforce Inspector").
+- **Títulos de enlaces**: `describeLink` (`src/lib/roadmap.ts`) deriva el título del enlace; para URLs sin slug legible o con un nombre poco claro se usa `KNOWN_TITLES` (p. ej. la extensión de Chrome → "Salesforce Inspector", `starting_force_com` → "Starting Salesforce").
 - **Acciones**:
   - **Completar**: solo en temas `current` sin pasos. Abre el siguiente tema.
   - **Avanzar hasta aquí**: en temas `locked`, tras confirmar en un diálogo modal. Completa todos los temas anteriores.

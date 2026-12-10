@@ -14,6 +14,12 @@ describe('describeLink', () => {
     expect(describeLink('https://chromewebstore.google.com/detail/my-tool/abcdefghijklmnop').title).toBe('My Tool');
   });
 
+  it('muestra "Starting Salesforce" para el módulo starting_force_com', () => {
+    expect(describeLink('https://trailhead.salesforce.com/content/learn/modules/starting_force_com').title).toBe(
+      'Starting Salesforce',
+    );
+  });
+
   it('deriva el título del último segmento en Trailhead', () => {
     expect(describeLink('https://trailhead.salesforce.com/content/learn/modules/data_modeling')).toEqual({
       source: 'Trailhead',
