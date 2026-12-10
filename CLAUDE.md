@@ -81,6 +81,8 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
   - `current`: el primer tema pendiente;
   - `locked`: el resto de pendientes.
 - **Caja desplegable** (acordeón, una abierta a la vez): el detalle se abre en la propia caja, sin panel lateral.
+- **Prioridad visible**: cada caja lleva una pestaña en el borde superior (`.priority` + `PriorityIcon`) con icono y color: Básico (gris azulado, bloques), Obligatorio (rojo, estrella), Recomendado (verde, pulgar), Opcional (blanca discontinua, +).
+- **Títulos de enlaces**: `describeLink` (`src/lib/roadmap.ts`) deriva el título del enlace; para URLs sin slug legible se usa `KNOWN_TITLES` (p. ej. la extensión de Chrome → "Salesforce Inspector").
 - **Acciones**:
   - **Completar**: solo en temas `current` sin pasos. Abre el siguiente tema.
   - **Avanzar hasta aquí**: en temas `locked`, tras confirmar en un diálogo modal. Completa todos los temas anteriores.
