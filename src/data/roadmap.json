@@ -389,8 +389,8 @@
       ]
     },
     {
-      "id": "desarrollo-tecnico",
-      "title": "Desarrollo técnico",
+      "id": "developer",
+      "title": "Developer",
       "topics": [
         {
           "id": 26,
@@ -465,8 +465,8 @@
       ]
     },
     {
-      "id": "desarrollo-tecnico-avanzado",
-      "title": "Desarrollo técnico avanzado",
+      "id": "developer-pro",
+      "title": "Developer Pro",
       "topics": [
         {
           "id": 33,

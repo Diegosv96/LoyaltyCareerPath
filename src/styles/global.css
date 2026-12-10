@@ -290,28 +290,16 @@ button {
   overflow: visible;
 }
 
-.road__segment path {
-  fill: none;
-  stroke-linecap: round;
+/* Camino de puntos: blancos con borde del color de la fase si están pendientes, rellenos si ya se han recorrido */
+.road__dot {
+  fill: #fff;
+  stroke: var(--road);
+  stroke-width: 2.5;
+  opacity: 0.85;
 }
 
-/* Carretera: banda ancha y suave en el color de la fase */
-.road__lane {
-  opacity: 0.16;
-}
-
-/* Línea central: punteada si está pendiente, continua si ya se ha recorrido */
-.road__line {
-  stroke-dasharray: 0.1 9;
-  opacity: 0.8;
-}
-
-.road__segment--done .road__lane {
-  opacity: 0.3;
-}
-
-.road__segment--done .road__line {
-  stroke-dasharray: none;
+.road__segment--done .road__dot {
+  fill: var(--road);
   opacity: 1;
 }
 

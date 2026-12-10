@@ -145,8 +145,8 @@ export function PhaseIcon({ phaseId, index, size = 24 }: { phaseId: string; inde
     'loyalty-management': 'star',
     'apis-e-integracion-loyalty': 'plug',
     'entorno-loyalty': 'database',
-    'desarrollo-tecnico': 'code',
-    'desarrollo-tecnico-avanzado': 'rocket',
+    developer: 'code',
+    'developer-pro': 'rocket',
   };
   const order = ['cloud', 'star', 'plug', 'database', 'code', 'rocket'];
   const key = byPhase[phaseId] ?? order[index % order.length]!;

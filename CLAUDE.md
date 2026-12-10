@@ -18,7 +18,7 @@ Web estática que muestra un **path de aprendizaje de Salesforce Loyalty Managem
 **Hoja `Path de aprendizaje`**: columnas `Id | Fase | Prioridad | Tema | Descripción | Enlace | Tipo`.
 - `Id`: entero único y estable. **Es la clave del progreso en localStorage**: no renumerar ni reutilizar Ids.
 - `Fase`: agrupa los temas. El orden de las fases es el de su primera aparición en el Excel:
-  Fundamentos Core → Loyalty Management → APIs e integración Loyalty → Entorno Loyalty → Desarrollo técnico → Desarrollo técnico avanzado.
+  Fundamentos Core → Loyalty Management → APIs e integración Loyalty → Entorno Loyalty → Developer → Developer Pro.
 - `Prioridad`: `Básico`, `Obligatorio`, `Recomendado`, `Opcional`. `Opcional` marca la parte extra del path: no cuenta para el 100% y suma hasta el 150%. Las cajas opcionales llevan borde discontinuo.
 - `Tipo`: `Módulo`, `Proyecto`, `Documentación`. Se muestra como icono o etiqueta.
 - `Enlace`: puede estar vacío, contener **varias URLs separadas por saltos de línea** o el texto `hoja 2`. `hoja 2` significa que el tema tiene subtareas en la hoja `Laboratorio Postman`.
@@ -72,9 +72,9 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
 - **Fases como franjas de fondo**: cada fase es una franja a lo ancho de la página con su color (`phaseColor`), un icono temático (`PhaseIcon`) y una marca de agua. **Las fases no son cajas.**
 - **Camino sinuoso con flechas**:
   - las cajas se reparten en 4 carriles (`path__item--lane-N`);
-  - `RoadPath` dibuja en un SVG una "carretera" con curvas en S (banda suave + línea central y una pequeña punta) entre nodos consecutivos, del centro inferior de una caja al centro superior de la siguiente, en este orden: temas principales → hito → extras → meta;
+  - `RoadPath` dibuja en un SVG un **camino de puntos** (círculos a distancia constante, sin flechas) sobre una curva en S entre nodos consecutivos, del centro inferior de una caja al centro superior de la siguiente, en este orden: temas principales → hito → extras → meta;
   - los nodos se marcan con `data-node` y se miden con `ResizeObserver`;
-  - el tramo ya recorrido es una línea continua y el pendiente, punteada;
+  - en el tramo ya recorrido los puntos van rellenos del color de la fase y en el pendiente, blancos con borde de color;
   - en móvil todo va en una columna.
 - **Desbloqueo secuencial** en el orden del Excel. Cada tema tiene uno de tres estados:
   - `done`: completado;
