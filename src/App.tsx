@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Celebration, type CelebrationKind } from './components/Celebration.tsx';
 import { FlagIcon, ForwardIcon, ResetIcon } from './components/Icons.tsx';
 import { LoyaltyIllustration, TrophyIllustration } from './components/Illustrations.tsx';
@@ -30,7 +30,6 @@ export default function App() {
   const [openId, setOpenId] = useState<number | null>(null);
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null);
   const [celebration, setCelebration] = useState<CelebrationKind | null>(null);
-  const mainRef = useRef<HTMLElement>(null);
 
   const percent = overallPercent(coreTopics, extraTopics, progress);
   const coreFinished = percent >= CORE_WEIGHT;
@@ -147,8 +146,8 @@ export default function App() {
         </div>
       </div>
 
-      <main id="roadmap" ref={mainRef} className="roadmap">
-        <RoadPath nodes={roadNodes} containerRef={mainRef} />
+      <main id="roadmap" className="roadmap">
+        <RoadPath nodes={roadNodes} />
 
         {coreBands.map(renderBand)}
 

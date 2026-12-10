@@ -450,7 +450,8 @@ button {
   background: #5a6b85;
 }
 .priority--required {
-  background: #c23934;
+  background: #fcc003;
+  color: #3e2b00;
 }
 .priority--recommended {
   background: #2e844a;

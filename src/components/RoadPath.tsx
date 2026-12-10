@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useState, type RefObject } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 export interface RoadNode {
   /** Valor del atributo data-node del elemento */
@@ -46,13 +46,18 @@ function segmentPath(a: DOMRect, b: DOMRect, base: DOMRect): string {
 }
 
 /** Camino con flechas que une los nodos en orden (temas, hito y meta), medido sobre el DOM real. */
-export function RoadPath({ nodes, containerRef }: { nodes: RoadNode[]; containerRef: RefObject<HTMLElement | null> }) {
+/**
+ * Se mide sobre el elemento padre del propio SVG: la ref del padre aún no está asignada
+ * cuando se ejecuta el useLayoutEffect del hijo.
+ */
+export function RoadPath({ nodes }: { nodes: RoadNode[] }) {
+  const svgRef = useRef<SVGSVGElement>(null);
   const [geo, setGeo] = useState<{ w: number; h: number; segments: Segment[] }>({ w: 0, h: 0, segments: [] });
   const keysJoined = nodes.map((n) => n.key).join('|');
   const keys = useMemo(() => keysJoined.split('|'), [keysJoined]);
 
   useLayoutEffect(() => {
-    const root = containerRef.current;
+    const root = svgRef.current?.parentElement;
     if (!root) return;
     const elements = keys.map((k) => root.querySelector<HTMLElement>(`[data-node="${k}"]`));
     let frame = 0;
@@ -83,13 +88,13 @@ export function RoadPath({ nodes, containerRef }: { nodes: RoadNode[]; container
       ro.disconnect();
       window.removeEventListener('resize', schedule);
     };
-  }, [keys, containerRef]);
+  }, [keys]);
 
   const colors = [...new Set(nodes.map((n) => n.color))];
   const byKey = new Map(nodes.map((n, i) => [n.key, { node: n, prev: nodes[i - 1] }]));
 
   return (
-    <svg className="road" width={geo.w} height={geo.h} aria-hidden="true">
+    <svg ref={svgRef} className="road" width={geo.w} height={geo.h} aria-hidden="true">
       <defs>
         {colors.map((c, i) => (
           <marker
