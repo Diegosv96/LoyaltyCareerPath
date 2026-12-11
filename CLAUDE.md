@@ -78,7 +78,7 @@ Principio: **intuitiva y sin textos explicativos**. No hay leyendas, contadores 
   - `RoadPath` dibuja en un SVG un **camino de puntos** (círculos a distancia constante, sin flechas): una única onda suave que une el centro de cada caja con el de la siguiente: sale por el centro inferior y entra por el centro superior. Los puntos que caen bajo una caja no se dibujan. Orden: temas principales → hito → extras → meta. La geometría es pura y está en `src/lib/trail.ts` (con tests);
   - los nodos se marcan con `data-node` y se miden con `ResizeObserver`;
   - en el tramo ya recorrido los puntos van rellenos del color de la fase y en el pendiente, blancos con borde de color;
-  - en móvil todo va en una columna.
+  - en móvil (≤ 760px) las cajas van en una columna, en orden, y el camino de puntos no se muestra.
 - **Desbloqueo secuencial** en el orden del Excel (`topicStates` en `progress.ts`). Cada tema tiene uno de tres estados:
   - `done`: completado;
   - `current`: pendiente y desbloqueado, con el icono de play. Están desbloqueados los temas cuyos anteriores que bloquean están todos completados;

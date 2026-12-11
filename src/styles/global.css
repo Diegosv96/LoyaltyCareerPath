@@ -942,7 +942,12 @@ button {
   }
 
   .path {
-    gap: 64px;
+    gap: 28px;
+  }
+
+  /* En móvil las cajas van en una columna y el camino de puntos no se dibuja */
+  .road {
+    display: none;
   }
 
   .band__header,

@@ -270,7 +270,7 @@ export function topicStates(ordered: Topic[], progress: ProgressMap) {
     <li><strong>Recorte</strong> (<code>outside</code>): no se dibujan los puntos que caen bajo una caja (con un margen de 12 px).</li>
     <li><strong>Estado</strong>: si el nodo anterior está hecho, el tramo se ha recorrido y sus puntos van rellenos del color de la fase. Si no, van blancos con borde de color.</li>
   </ol>
-  <p>La geometría vive en <code>src/lib/trail.ts</code>. No depende del DOM y tiene tests. En móvil todo va en una sola columna.</p>
+  <p>La geometría vive en <code>src/lib/trail.ts</code>. No depende del DOM y tiene tests. En móvil (≤ 760px) las cajas van en una sola columna, en orden, y el camino de puntos no se muestra.</p>
 </section>
 
 <section id="ui">
