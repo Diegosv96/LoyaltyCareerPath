@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LoyaltyCareerPath · Diseño técnico</title>
+<style>
+  :root {
+    --blue: #0176D3; --navy: #032D60; --bg: #F3F3F3; --green: #2E844A; --gold: #DD7A01;
+    --yellow: #FCC003; --text: #181818; --muted: #5c5c5c; --line: #dcdcdc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
+  header { background: var(--navy); color: #fff; padding: 48px 24px 40px; }
+  header .wrap { display: flex; gap: 24px; align-items: center; }
+  header h1 { margin: 0 0 4px; font-size: 2rem; }
+  header p { margin: 0; opacity: .85; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1; }
+  nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 24px; font-size: .9rem; }
+  nav a { color: var(--blue); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  main { padding: 8px 24px 64px; }
+  section { scroll-margin-top: 80px; background: #fff; border-radius: 12px; padding: 24px 28px; margin: 24px 0; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  h2 { margin: 0 0 12px; color: var(--navy); font-size: 1.4rem; }
+  h3 { margin: 22px 0 8px; color: var(--navy); font-size: 1.05rem; }
+  code { font: .88em/1.4 ui-monospace, Consolas, monospace; background: #eef4fb; padding: 1px 5px; border-radius: 4px; color: var(--navy); }
+  pre { background: #0b1f3a; color: #e6eefa; padding: 16px; border-radius: 8px; overflow-x: auto; font: .85rem/1.5 ui-monospace, Consolas, monospace; }
+  pre code { background: none; color: inherit; padding: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f6f9fc; color: var(--navy); }
+  .muted { color: var(--muted); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0; }
+  .box { border: 2px solid var(--blue); border-radius: 10px; padding: 10px 14px; background: #f5faff; font-size: .9rem; text-align: center; min-width: 120px; }
+  .box strong { display: block; color: var(--navy); }
+  .box--navy { border-color: var(--navy); background: var(--navy); color: #fff; }
+  .box--navy strong { color: #fff; }
+  .box--green { border-color: var(--green); background: #effaf2; }
+  .box--gold { border-color: var(--gold); background: #fff6eb; }
+  .arrow { color: var(--blue); font-size: 1.4rem; font-weight: bold; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 6px; color: var(--navy); }
+  .card p { margin: 0; font-size: .92rem; }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .t-basic { background: #e3e9f1; color: #2b3a4f; }
+  .t-required { background: var(--yellow); color: #3e2b00; }
+  .t-rec { background: #dcf2e3; color: #1e5c33; }
+  .t-opt { border: 1px dashed #777; color: #444; }
+  .states { display: flex; flex-wrap: wrap; gap: 12px; }
+  .state { flex: 1 1 200px; border-left: 5px solid; padding: 8px 12px; background: #fafafa; border-radius: 6px; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 32px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <svg width="72" height="72" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="6" width="30" height="20" rx="4" fill="#0176D3"/><rect x="1" y="10" width="30" height="3.5" fill="#021c3d"/><rect x="4.5" y="17" width="6" height="4.5" rx="1" fill="#FCC003"/><rect x="4.5" y="23" width="9" height="1.4" rx="0.7" fill="#fff" opacity="0.7"/><path d="M23 15.2l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z" fill="#FCC003"/></svg>
+    <div>
+      <h1>LoyaltyCareerPath</h1>
+      <p>Diseño técnico del path de aprendizaje de Salesforce Loyalty Management</p>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#resumen">Resumen</a><a href="#stack">Tecnologías</a><a href="#arquitectura">Arquitectura</a>
+  <a href="#contenido">Contenido</a><a href="#modelo">Modelo de datos</a><a href="#progreso">Progreso</a>
+  <a href="#camino">Camino de puntos</a><a href="#ui">Interfaz</a><a href="#despliegue">Despliegue</a>
+  <a href="#calidad">Calidad</a><a href="#mantenimiento">Mantenimiento</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="resumen">
+  <h2>1. Resumen</h2>
+  <p>LoyaltyCareerPath es una <strong>web estática</strong> que muestra el path de aprendizaje de Salesforce Loyalty Management como un roadmap interactivo, al estilo de <em>roadmap.sh</em>. Los temas forman un camino vertical. Se desbloquean en orden, y el usuario los abre, consulta sus enlaces y los marca como completados.</p>
+  <ul>
+    <li><strong>Web:</strong> <a href="https://diegosv96.github.io/LoyaltyCareerPath/">diegosv96.github.io/LoyaltyCareerPath</a></li>
+    <li><strong>Repositorio:</strong> <a href="https://github.com/Diegosv96/LoyaltyCareerPath">github.com/Diegosv96/LoyaltyCareerPath</a></li>
+    <li><strong>Fuente del contenido:</strong> <code>docs/NaveLoyalty.xlsx</code></li>
+  </ul>
+  <p>Principios de diseño:</p>
+  <ul>
+    <li><strong>Sin backend ni login.</strong> El progreso se guarda en el navegador.</li>
+    <li><strong>El Excel es la fuente de verdad.</strong> Para cambiar el contenido no hace falta tocar código.</li>
+    <li><strong>Interfaz intuitiva, sin textos explicativos.</strong> Iconos, colores y estados comunican el funcionamiento.</li>
+    <li><strong>Estilo inspirado en Salesforce</strong> (paleta SLDS y tono Trailhead), sin logos ni marcas oficiales.</li>
+  </ul>
+</section>
+
+<section id="stack">
+  <h2>2. Tecnologías</h2>
+  <table>
+    <thead><tr><th>Capa</th><th>Tecnología</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Lenguaje</td><td>TypeScript 6 (modo estricto)</td><td>Todo el código: la web y el script de importación</td></tr>
+      <tr><td>UI</td><td>React 19</td><td>Componentes funcionales con hooks; un Context para el progreso, sin librerías de estado global</td></tr>
+      <tr><td>Build y dev server</td><td>Vite 8 (Rolldown) + <code>@vitejs/plugin-react</code></td><td>Servidor de desarrollo y bundle de producción en <code>dist/</code>, con <code>base: '/LoyaltyCareerPath/'</code></td></tr>
+      <tr><td>Estilos</td><td>CSS plano con custom properties</td><td><code>src/styles/global.css</code>: tokens de diseño, franjas de fase y carriles. Sin Tailwind ni librerías de UI</td></tr>
+      <tr><td>Gráficos</td><td>SVG propio</td><td>Ilustraciones, iconos y el camino de puntos (<code>RoadPath</code>). Sin librerías de grafos ni de animación</td></tr>
+      <tr><td>Diálogos</td><td><code>&lt;dialog&gt;</code> nativo con <code>showModal()</code></td><td>Confirmaciones y felicitación</td></tr>
+      <tr><td>Persistencia</td><td><code>localStorage</code></td><td>Progreso del usuario</td></tr>
+      <tr><td>Importación</td><td>exceljs + tsx</td><td>Lee el Excel y genera <code>src/data/roadmap.json</code>. Solo en desarrollo</td></tr>
+      <tr><td>Tests</td><td>Vitest 5</td><td>Lógica pura: parser del Excel, progreso, roadmap y geometría del camino</td></tr>
+      <tr><td>Lint</td><td>ESLint 10 (flat config) + typescript-eslint + react-hooks</td><td>Estilo y reglas de hooks</td></tr>
+      <tr><td>CI/CD y hosting</td><td>GitHub Actions + GitHub Pages</td><td>Lint, tests, build y despliegue en cada push a <code>main</code></td></tr>
+    </tbody>
+  </table>
+  <p class="muted">En producción solo hay dos dependencias: <code>react</code> y <code>react-dom</code>.</p>
+</section>
+
+<section id="arquitectura">
+  <h2>3. Arquitectura</h2>
+  <p>El sistema tiene dos fases separadas. En <strong>tiempo de autoría</strong>, el Excel se convierte en JSON. En <strong>tiempo de ejecución</strong>, la web (que es solo cliente) lee ese JSON empaquetado y guarda el progreso en el navegador.</p>
+  <div class="flow">
+    <div class="box box--gold"><strong>NaveLoyalty.xlsx</strong>docs/</div><span class="arrow">→</span>
+    <div class="box"><strong>npm run import</strong>exceljs + parse-roadmap</div><span class="arrow">→</span>
+    <div class="box"><strong>roadmap.json</strong>src/data/</div><span class="arrow">→</span>
+    <div class="box"><strong>Vite build</strong>bundle estático</div><span class="arrow">→</span>
+    <div class="box box--navy"><strong>GitHub Pages</strong>HTML + JS + CSS</div>
+  </div>
+  <div class="flow">
+    <div class="box box--navy"><strong>Navegador</strong>React</div><span class="arrow">⇄</span>
+    <div class="box box--green"><strong>localStorage</strong>loyalty-path:progress:v1</div>
+  </div>
+
+  <h3>Estructura del código</h3>
+<pre><code>docs/NaveLoyalty.xlsx          fuente de verdad del contenido
+docs/diseno-tecnico.html       este documento
+scripts/import-excel.ts        lee el Excel (exceljs) y escribe el JSON
+scripts/lib/parse-roadmap.ts   parseo y validación (lógica pura, con tests)
+src/
+  data/roadmap.json            generado, no se edita a mano
+  types.ts                     tipos Roadmap, Phase, Topic, Subtask…
+  lib/progress.ts              estados, desbloqueo, avanzar, hitos y porcentaje
+  lib/roadmap.ts               orden del path, fases extra, colores, títulos de enlaces
+  lib/trail.ts                 geometría del camino de puntos
+  hooks/useProgress.tsx        ProgressProvider (Context) + hook useProgress
+  components/
+    PhaseBand.tsx              franja de fondo de cada fase
+    TopicCard.tsx              caja desplegable de un tema
+    RoadPath.tsx               SVG del camino de puntos
+    OverallProgress.tsx        barra fija de progreso + reiniciar
+    Modal.tsx                  &lt;dialog&gt; nativo y ConfirmDialog
+    Celebration.tsx            felicitación con confeti al alcanzar un hito
+    Illustrations.tsx, Icons.tsx  SVG propios
+  styles/global.css            tokens y estilos
+.github/workflows/deploy.yml   CI/CD</code></pre>
+  <p>La lógica de negocio está en <code>src/lib</code> como <strong>funciones puras</strong>, sin React ni DOM, y por eso se puede testear de forma aislada. Los componentes solo leen el estado y llaman a acciones del hook <code>useProgress</code>.</p>
+</section>
+
+<section id="contenido">
+  <h2>4. Contenido: del Excel al JSON</h2>
+  <h3>Hoja «Path de aprendizaje»</h3>
+  <table>
+    <thead><tr><th>Columna</th><th>Significado</th></tr></thead>
+    <tbody>
+      <tr><td><code>Id</code></td><td>Entero único y estable. Es la clave del progreso, así que no se renumera ni se reutiliza.</td></tr>
+      <tr><td><code>Fase</code></td><td>Agrupa los temas. El orden de las fases es el de su primera aparición: Fundamentos Core → Loyalty Management → APIs e integración Loyalty → Entorno Loyalty → Developer → Developer Pro.</td></tr>
+      <tr><td><code>Prioridad</code></td><td><span class="tag t-basic">Básico</span> <span class="tag t-required">Obligatorio</span> <span class="tag t-rec">Recomendado</span> <span class="tag t-opt">Opcional</span></td></tr>
+      <tr><td><code>Tema</code>, <code>Descripción</code></td><td>Título y texto de la caja.</td></tr>
+      <tr><td><code>Enlace</code></td><td>Vacío, una o varias URLs separadas por saltos de línea, o <code>hoja 2</code> (subtareas en otra hoja).</td></tr>
+      <tr><td><code>Tipo</code></td><td>Módulo, Proyecto o Documentación, que se muestra como icono.</td></tr>
+    </tbody>
+  </table>
+  <h3>Hoja «Laboratorio Postman»</h3>
+  <p>Tiene las columnas <code>Paso | Bloque | Tarea | Documentación</code>. Son las subtareas del tema 23, que se muestran como una checklist dentro de su caja. Cada paso tiene su propio progreso, con Ids <code>23.1</code>, <code>23.2</code>…</p>
+  <h3>Qué hace el importador</h3>
+  <ul>
+    <li>Lee el Excel en UTF-8 (con tildes y ñ), recorta espacios y separa los enlaces en un array sin entradas vacías.</li>
+    <li>Resuelve <code>hoja N</code> o el nombre de una hoja en <code>subtasks[]</code>.</li>
+    <li><strong>Agrupa los temas que comparten enlace</strong> (<code>groupSharedLinks</code>), normalmente por una celda combinada. Solo une temas consecutivos de la misma fase. Cada tema original pasa a ser un paso, la caja conserva el Id del primero y el título sale del enlace de Trailhead.</li>
+    <li><strong>Valida</strong> que los Ids sean únicos, que la prioridad y el tipo sean conocidos y que las URLs sean válidas. Si algo no cuadra, falla con un mensaje claro.</li>
+  </ul>
+  <p>La lógica es pura (<code>scripts/lib/parse-roadmap.ts</code>) y tiene tests. <code>import-excel.ts</code> solo hace la entrada y salida de ficheros.</p>
+</section>
+
+<section id="modelo">
+  <h2>5. Modelo de datos</h2>
+<pre><code>type Priority = 'basic' | 'required' | 'recommended' | 'optional';
+type ItemType = 'module' | 'project' | 'docs';
+
+interface Roadmap { phases: { id: string; title: string; topics: Topic[] }[] }
+
+interface Topic {
+  id: number;              // Id del Excel
+  title: string;
+  description: string;
+  priority: Priority;
+  type: ItemType;
+  links: string[];
+  subtasksSource?: string; // p. ej. "Laboratorio Postman"
+  subtasks?: { id: string; step: number; block: string; title: string; links: string[] }[];
+}
+
+// localStorage['loyalty-path:progress:v1']
+type ProgressMap = { [topicOrSubtaskId: string]: 'done' };</code></pre>
+  <p>Los Ids del progreso que ya no existen en el roadmap se ignoran al cargar. Así, quitar un tema del Excel no rompe el progreso guardado.</p>
+  <p>Los títulos de los enlaces se derivan de la URL (<code>describeLink</code>). Cuando el slug no es legible se usa un diccionario, <code>KNOWN_TITLES</code>, que traduce por ejemplo <code>starting_force_com</code> a «Starting Salesforce».</p>
+</section>
+
+<section id="progreso">
+  <h2>6. Lógica de progreso</h2>
+  <h3>Estados de un tema (<code>topicStates</code>)</h3>
+  <p>Se recorren los temas en el orden del path. Cada tema recibe uno de tres estados:</p>
+  <div class="states">
+    <div class="state" style="border-color:var(--green)"><strong>done</strong><br>Completado (✔).</div>
+    <div class="state" style="border-color:var(--blue)"><strong>current</strong><br>Desbloqueado y pendiente (▶). Todos los temas anteriores que bloquean están hechos.</div>
+    <div class="state" style="border-color:#8a8a8a"><strong>locked</strong><br>Hay un tema que bloquea sin completar antes que él (🔒).</div>
+  </div>
+<pre><code>export const isBlocking = (t: Topic) =&gt; t.priority !== 'recommended';
+
+export function topicStates(ordered: Topic[], progress: ProgressMap) {
+  let blocked = false;
+  return ordered.map((topic) =&gt; {
+    const done = isDone(progress, topic.id);
+    const state = done ? 'done' : blocked ? 'locked' : 'current';
+    if (!done &amp;&amp; isBlocking(topic)) blocked = true;
+    return state;
+  });
+}</code></pre>
+
+  <h3>Temas Recomendados</h3>
+  <ul>
+    <li><strong>No bloquean.</strong> Al completar el tema anterior se desbloquean dos a la vez: el Recomendado y el siguiente.</li>
+    <li>Siguen disponibles aunque se avance sin hacerlos, y el camino de puntos los salta.</li>
+    <li>Al completar un tema se abre automáticamente el siguiente paso del camino, es decir, el primer tema pendiente que no es Recomendado.</li>
+  </ul>
+
+  <h3>Acciones</h3>
+  <table>
+    <tbody>
+      <tr><th>Completar</th><td>En temas <code>current</code> sin pasos.</td></tr>
+      <tr><th>Avanzar hasta aquí</th><td>En temas <code>locked</code>, tras confirmar en un modal. Completa todos los temas anteriores, Recomendados incluidos.</td></tr>
+      <tr><th>Marcar como pendiente</th><td>En temas <code>done</code> sin pasos.</td></tr>
+      <tr><th>Pasos</th><td>Se marcan en orden: solo el siguiente, y solo se desmarca el último (<code>canToggleSubtask</code>). Marcar todos completa el tema y desmarcar el último lo deja pendiente otra vez.</td></tr>
+      <tr><th>Reiniciar</th><td>Borra el progreso tras confirmar en un modal.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Parte principal, extras e hitos</h3>
+  <ul>
+    <li><strong>Fase extra</strong> (<code>isExtraPhase</code>): tiene algún tema Opcional y ninguno Básico ni Obligatorio. Hoy son <em>Developer</em> y <em>Developer Pro</em>, y sus cajas llevan borde discontinuo.</li>
+    <li><strong>Hitos</strong> (<code>milestoneReached</code>):
+      <ul>
+        <li><em>Loyalty Pro</em> se alcanza al completar todos los temas que bloquean de la parte principal.</li>
+        <li><em>Loyalty Master</em> se alcanza al completar todos los que bloquean del path completo.</li>
+        <li>Los Recomendados no cuentan, y alcanzar un hito no completa nada.</li>
+      </ul>
+    </li>
+    <li><strong>Felicitación</strong>: al pasar a un hito nuevo (no al cargar la página) se abre un modal con confeti y trofeo.</li>
+  </ul>
+
+  <h3>Porcentaje (0–150%)</h3>
+<pre><code>overall = floor( coreDone / coreTotal × 100  +  extraDone / extraTotal × 50 )</code></pre>
+  <p>La parte principal pesa 100 y la extra 50. Los Recomendados cuentan en la parte en la que están, así que se puede alcanzar un hito sin estar al 100% o al 150%.</p>
+</section>
+
+<section id="camino">
+  <h2>7. Camino de puntos</h2>
+  <p>Las cajas se reparten en 4 carriles horizontales, y <code>RoadPath</code> dibuja sobre ellas un SVG con un camino de puntos al estilo Duolingo:</p>
+  <ol>
+    <li><strong>Medición</strong>: los nodos llevan <code>data-node</code>. Un <code>ResizeObserver</code> sobre el contenedor (el padre del SVG) recalcula sus rectángulos cuando cambia el tamaño.</li>
+    <li><strong>Anclas</strong> (<code>anchors</code>): el centro de cada caja. El orden es temas principales que bloquean → hito Loyalty Pro → extras → meta Loyalty Master.</li>
+    <li><strong>Curvas</strong>: entre cada par de anclas va una Bézier cúbica con tangentes verticales (factor <code>WAVE = 0.62</code>), que da una onda suave.</li>
+    <li><strong>Puntos</strong> (<code>trailDots</code>): se colocan a distancia constante (24 px) a lo largo de la curva. El resto de cada tramo pasa al siguiente para que el ritmo no se corte.</li>
+    <li><strong>Recorte</strong> (<code>outside</code>): no se dibujan los puntos que caen bajo una caja (con un margen de 12 px).</li>
+    <li><strong>Estado</strong>: si el nodo anterior está hecho, el tramo se ha recorrido y sus puntos van rellenos del color de la fase. Si no, van blancos con borde de color.</li>
+  </ol>
+  <p>La geometría vive en <code>src/lib/trail.ts</code>. No depende del DOM y tiene tests. En móvil todo va en una sola columna.</p>
+</section>
+
+<section id="ui">
+  <h2>8. Interfaz</h2>
+  <div class="grid">
+    <div class="card"><h4>Cabecera</h4><p>Título e ilustración de fidelización en SVG propio.</p></div>
+    <div class="card"><h4>Barra fija</h4><p>Solo la barra de progreso con su porcentaje y el botón de reiniciar.</p></div>
+    <div class="card"><h4>Franjas de fase</h4><p>Cada fase es una franja de fondo a todo el ancho, con su color, un icono temático y una marca de agua. Las fases no son cajas.</p></div>
+    <div class="card"><h4>Cajas de tema</h4><p>Acordeón con una sola caja abierta a la vez. El detalle (descripción, enlaces, pasos y acciones) se abre dentro de la propia caja.</p></div>
+    <div class="card"><h4>Pestaña de prioridad</h4><p>Va en el borde superior y combina icono y color: Básico (bloques), Obligatorio (estrella, amarilla), Recomendado (pulgar, verde) y Opcional (+, discontinua).</p></div>
+    <div class="card"><h4>Hitos</h4><p>Loyalty Pro y Loyalty Master, en dorado y sin porcentaje.</p></div>
+  </div>
+  <h3>Accesibilidad</h3>
+  <ul>
+    <li>La cabecera de cada caja es un <code>button</code> con <code>aria-expanded</code> y <code>aria-controls</code>.</li>
+    <li>El contraste es AA. Los colores de fase tienen contraste AA con texto blanco.</li>
+    <li>El estado nunca se comunica solo con el color: siempre hay un icono (▶, ✔, 🔒).</li>
+    <li>Los diálogos usan <code>&lt;dialog&gt;</code> nativo, que da foco atrapado y cierre con Esc.</li>
+  </ul>
+  <h3>Paleta</h3>
+  <div class="flow">
+    <div class="box" style="background:#0176D3;color:#fff;border-color:#0176D3">#0176D3<br>azul</div>
+    <div class="box box--navy">#032D60<br>azul oscuro</div>
+    <div class="box" style="background:#F3F3F3">#F3F3F3<br>fondo</div>
+    <div class="box" style="background:#2E844A;color:#fff;border-color:#2E844A">#2E844A<br>completado</div>
+    <div class="box" style="background:#DD7A01;color:#fff;border-color:#DD7A01">#DD7A01<br>hitos / extras</div>
+    <div class="box" style="background:#FCC003;border-color:#FCC003">#FCC003<br>obligatorio</div>
+  </div>
+</section>
+
+<section id="despliegue">
+  <h2>9. Despliegue</h2>
+  <p>En cada push a <code>main</code>, el workflow <code>.github/workflows/deploy.yml</code> hace lo siguiente:</p>
+  <div class="flow">
+    <div class="box"><strong>npm ci</strong>Node 22</div><span class="arrow">→</span>
+    <div class="box"><strong>npm run lint</strong></div><span class="arrow">→</span>
+    <div class="box"><strong>npm test</strong></div><span class="arrow">→</span>
+    <div class="box"><strong>npm run build</strong>tsc + vite</div><span class="arrow">→</span>
+    <div class="box box--navy"><strong>deploy-pages</strong>dist/</div>
+  </div>
+  <p>Si falla el lint, los tests o el tipado, no se publica nada. En el repositorio, <em>Settings → Pages → Source</em> tiene que ser <strong>GitHub Actions</strong>.</p>
+</section>
+
+<section id="calidad">
+  <h2>10. Calidad y tests</h2>
+  <table>
+    <thead><tr><th>Archivo</th><th>Qué cubre</th></tr></thead>
+    <tbody>
+      <tr><td><code>scripts/lib/parse-roadmap.test.ts</code></td><td>Enlaces múltiples, <code>hoja 2</code>, celdas vacías, agrupación por enlace compartido y validaciones</td></tr>
+      <tr><td><code>src/lib/progress.test.ts</code></td><td>Persistencia, Ids huérfanos, desbloqueo, Recomendados, avanzar hasta aquí, subtareas, hitos y porcentaje de 0 a 150</td></tr>
+      <tr><td><code>src/lib/roadmap.test.ts</code></td><td>Fases extra, temas core/extra y títulos de enlaces (<code>describeLink</code>)</td></tr>
+      <tr><td><code>src/lib/trail.test.ts</code></td><td>Anclas, espaciado constante de los puntos y recorte bajo las cajas</td></tr>
+    </tbody>
+  </table>
+  <p>Además, el build ejecuta <code>tsc --noEmit</code> en modo estricto. Los cambios visuales se han verificado con capturas en Chromium headless (Playwright).</p>
+</section>
+
+<section id="mantenimiento">
+  <h2>11. Mantenimiento</h2>
+  <h3>Cambiar el contenido</h3>
+<pre><code>1. Editar docs/NaveLoyalty.xlsx      (no renumerar Ids)
+2. npm run import                    regenera src/data/roadmap.json
+3. npm test &amp;&amp; npm run build
+4. git commit + git push             GitHub Actions publica la web</code></pre>
+  <h3>Comandos</h3>
+<pre><code>npm install       dependencias
+npm run dev       servidor de desarrollo
+npm run import    Excel → JSON
+npm run lint
+npm test
+npm run build     build de producción en dist/</code></pre>
+  <p class="muted">Si Vite o Vitest fallan con «Cannot find native binding» (Rolldown), es un bug de npm con las dependencias opcionales. Se arregla borrando <code>node_modules</code> y <code>package-lock.json</code> y ejecutando otra vez <code>npm install</code>.</p>
+</section>
+
+</main>
+<footer>LoyaltyCareerPath · Diseño técnico</footer>
+</body>
+</html>
